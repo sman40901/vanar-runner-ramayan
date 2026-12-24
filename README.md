@@ -47,6 +47,14 @@ godot --path . tests/ui_check.tscn
 godot --path . tests/screenshots.tscn -- <folder> 5:205 9:300
 ```
 
+If you changed a script in `src/data/`, delete the folder `.godot/exported` before you export. Godot keeps old converted level files there and would reuse them.
+
+After every export, also check the finished build itself, from a folder outside the project. It compares all saved values with the project and plays the ten levels:
+
+```
+godot --headless --main-pack <path to VanaraArmy.exe> -s <path to this project>/tests/build_check.gd
+```
+
 ## Before publishing
 
 - Choose your own package name in **Project > Export > Android** (now `com.example.vanaraarmy`). It can't be changed after the first release.
