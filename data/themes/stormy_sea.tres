@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ThemeData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/music/battle.ogg" id="1_e4tcx"]
+[ext_resource type="Script" path="res://src/data/theme_data.gd" id="2_3cwm6"]
+
+[resource]
+script = ExtResource("2_3cwm6")
+place = 4
+is_storm = true
+music = ExtResource("1_e4tcx")
+sky_top = Color(0.14901961, 0.20392157, 0.2901961, 1)
+sky_horizon = Color(0.5411765, 0.6117647, 0.6509804, 1)
+clouds = 1.0
+cloud_color = Color(0.4627451, 0.53333336, 0.6039216, 1)
+sun_color = Color(0.8117647, 0.8784314, 0.91764706, 1)
+sun_energy = 1.1
+sun_angle = Vector2(55, -20)
+ambient_color = Color(0.5647059, 0.6509804, 0.69803923, 1)
+ambient_energy = 1.0
+fog_color = Color(0.45490196, 0.5411765, 0.5803922, 1)
+fog_begin = 22.0
+fog_end = 115.0
+ground_color = Color(0.16470589, 0.3529412, 0.42352942, 1)
+soil_color = Color(0.41568628, 0.39215687, 0.34509805, 1)
+road_color = Color(0.4980, 0.4784, 0.4392, 1)
+kerb_color = Color(0.3529412, 0.32156864, 0.27450982, 1)
+paving = 1
+far_color = Color(0.49803922, 0.58431375, 0.6431373, 1)

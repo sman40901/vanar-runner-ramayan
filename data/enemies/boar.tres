@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/boar.glb" id="1_ii6r2"]
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_vsy4n"]
+
+[resource]
+script = ExtResource("2_vsy4n")
+display_name = "War boar"
+model = ExtResource("1_ii6r2")
+strength = 4
+size = 1.15
+spacing = 0.72
+charge_speed = 9.0

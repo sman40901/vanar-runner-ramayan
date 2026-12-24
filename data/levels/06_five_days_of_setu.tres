@@ -1,0 +1,197 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_3abqi"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_4pere"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_ivxhj"]
+[ext_resource type="Script" path="res://src/data/items/island_data.gd" id="4_2adgo"]
+[ext_resource type="Script" path="res://src/data/items/gap_item.gd" id="5_01p1k"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="6_td47k"]
+[ext_resource type="Script" path="res://src/data/items/storm_item.gd" id="7_kbc58"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="8_3s4xt"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="9_xv0bl"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="10_die67"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="11_gg81g"]
+[ext_resource type="Resource" path="res://data/themes/stormy_sea.tres" id="12_v37u5"]
+
+[sub_resource type="Resource" id="Resource_bp0hk"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+12", "+5")
+distance = 30.0
+
+[sub_resource type="Resource" id="Resource_3d0wu"]
+script = ExtResource("3_ivxhj")
+x = -2.0
+count = 8
+distance = 46.0
+
+[sub_resource type="Resource" id="Resource_vksx6"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+8", "x2")
+distance = 62.0
+
+[sub_resource type="Resource" id="Resource_ew80a"]
+script = ExtResource("4_2adgo")
+start = 7.0
+length = 5.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_wed6w"]
+script = ExtResource("5_01p1k")
+rows = 14
+title = "Day 1"
+islands = Array[ExtResource("4_2adgo")]([SubResource("Resource_ew80a")])
+distance = 82.0
+
+[sub_resource type="Resource" id="Resource_8ylep"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+16", "-8")
+distance = 116.0
+
+[sub_resource type="Resource" id="Resource_rn67n"]
+script = ExtResource("3_ivxhj")
+x = 2.0
+count = 8
+distance = 132.0
+
+[sub_resource type="Resource" id="Resource_x62x2"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+15", "-10", "x2")
+distance = 150.0
+
+[sub_resource type="Resource" id="Resource_vmkhn"]
+script = ExtResource("4_2adgo")
+start = 6.0
+length = 7.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_jmw8m"]
+script = ExtResource("5_01p1k")
+rows = 20
+title = "Day 2"
+islands = Array[ExtResource("4_2adgo")]([SubResource("Resource_vmkhn")])
+distance = 170.0
+
+[sub_resource type="Resource" id="Resource_cesla"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("-15", "+20")
+distance = 210.0
+
+[sub_resource type="Resource" id="Resource_l3dug"]
+script = ExtResource("6_td47k")
+text = "Lightning! Leave the circle"
+distance = 216.0
+
+[sub_resource type="Resource" id="Resource_i5iig"]
+script = ExtResource("7_kbc58")
+length = 34.0
+distance = 224.0
+
+[sub_resource type="Resource" id="Resource_nykte"]
+script = ExtResource("3_ivxhj")
+x = -1.8
+count = 8
+distance = 240.0
+
+[sub_resource type="Resource" id="Resource_3k2d2"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("x2", "+25")
+distance = 268.0
+
+[sub_resource type="Resource" id="Resource_spchh"]
+script = ExtResource("4_2adgo")
+start = 3.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_bhxe0"]
+script = ExtResource("4_2adgo")
+start = 13.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_6t7ov"]
+script = ExtResource("5_01p1k")
+rows = 21
+title = "Day 3"
+islands = Array[ExtResource("4_2adgo")]([SubResource("Resource_spchh"), SubResource("Resource_bhxe0")])
+distance = 288.0
+
+[sub_resource type="Resource" id="Resource_pf7ts"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+25", "-20")
+distance = 328.0
+
+[sub_resource type="Resource" id="Resource_c8qw8"]
+script = ExtResource("8_3s4xt")
+kind = 5
+width = 1.1
+reach = 1.9
+flyer_count = 2
+distance = 350.0
+
+[sub_resource type="Resource" id="Resource_ys8pk"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("+20", "-25", "+30")
+distance = 370.0
+
+[sub_resource type="Resource" id="Resource_xm4r1"]
+script = ExtResource("4_2adgo")
+start = 6.0
+length = 7.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_74hiy"]
+script = ExtResource("5_01p1k")
+rows = 22
+title = "Day 4"
+islands = Array[ExtResource("4_2adgo")]([SubResource("Resource_xm4r1")])
+distance = 390.0
+
+[sub_resource type="Resource" id="Resource_30f8f"]
+script = ExtResource("7_kbc58")
+distance = 416.0
+
+[sub_resource type="Resource" id="Resource_uq1tn"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("-20", "+25")
+distance = 432.0
+
+[sub_resource type="Resource" id="Resource_ro8lm"]
+script = ExtResource("10_die67")
+enemy = ExtResource("9_xv0bl")
+x = 2.0
+count = 6
+distance = 466.0
+
+[sub_resource type="Resource" id="Resource_in554"]
+script = ExtResource("2_4pere")
+lanes = PackedStringArray("x2", "+35")
+distance = 484.0
+
+[sub_resource type="Resource" id="Resource_dth55"]
+script = ExtResource("4_2adgo")
+start = 3.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_503nt"]
+script = ExtResource("4_2adgo")
+start = 14.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_twonb"]
+script = ExtResource("5_01p1k")
+rows = 23
+title = "Day 5"
+islands = Array[ExtResource("4_2adgo")]([SubResource("Resource_dth55"), SubResource("Resource_503nt")])
+distance = 504.0
+
+[resource]
+script = ExtResource("11_gg81g")
+title = "Five days of the Setu"
+note = "Build through a storm"
+win_text = "The Setu is complete"
+button_color = Color(0.27450982, 0.38039216, 0.47843137, 1)
+theme = ExtResource("12_v37u5")
+length = 545.0
+speed = 12.0
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_3abqi")]([SubResource("Resource_bp0hk"), SubResource("Resource_3d0wu"), SubResource("Resource_vksx6"), SubResource("Resource_wed6w"), SubResource("Resource_8ylep"), SubResource("Resource_rn67n"), SubResource("Resource_x62x2"), SubResource("Resource_jmw8m"), SubResource("Resource_cesla"), SubResource("Resource_l3dug"), SubResource("Resource_i5iig"), SubResource("Resource_nykte"), SubResource("Resource_3k2d2"), SubResource("Resource_6t7ov"), SubResource("Resource_pf7ts"), SubResource("Resource_c8qw8"), SubResource("Resource_ys8pk"), SubResource("Resource_74hiy"), SubResource("Resource_30f8f"), SubResource("Resource_uq1tn"), SubResource("Resource_ro8lm"), SubResource("Resource_in554"), SubResource("Resource_twonb")])

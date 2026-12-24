@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/main_menu.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
+[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="theme"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Top" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("safe")
+
+[node name="Title" type="Label" parent="Top"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Vanara Army"
+horizontal_alignment = 1
+
+[node name="Sheet" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Rows" type="VBoxContainer" parent="Sheet"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Levels" type="GridContainer" parent="Sheet/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="Settings" type="HBoxContainer" parent="Sheet/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Quality" type="Button" parent="Sheet/Rows/Settings"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics: high"
+
+[node name="Music" type="Button" parent="Sheet/Rows/Settings"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 72)
+layout_mode = 2
+tooltip_text = "Music on or off"
+theme_override_constants/icon_max_width = 40
+icon_alignment = 1
+
+[node name="Sound" type="Button" parent="Sheet/Rows/Settings"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 72)
+layout_mode = 2
+tooltip_text = "Sound on or off"
+theme_override_constants/icon_max_width = 40
+icon_alignment = 1

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/kumbhakarna_arm.glb" id="1_ljefv"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/kumbhakarna.glb" id="2_tfyw0"]
+[ext_resource type="Script" path="res://src/data/boss_data.gd" id="3_5c1q6"]
+
+[resource]
+script = ExtResource("3_5c1q6")
+display_name = "Kumbhakarna"
+body = ExtResource("2_tfyw0")
+arm = ExtResource("1_ljefv")

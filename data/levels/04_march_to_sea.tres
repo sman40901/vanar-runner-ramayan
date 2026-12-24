@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_w48k0"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_vnsl4"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_d70vp"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_eb28n"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="5_j7vu6"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_006jq"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="7_oso3c"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_tyt3x"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_r4jt2"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_0enrf"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="11_lq1we"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="12_qptem"]
+[ext_resource type="Resource" path="res://data/themes/southern_shore.tres" id="13_eglud"]
+
+[sub_resource type="Resource" id="Resource_tblpa"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("+8", "-2", "+5")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_av371"]
+script = ExtResource("3_d70vp")
+x = 2.2
+count = 6
+distance = 54.0
+
+[sub_resource type="Resource" id="Resource_rpya4"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("x2", "+8")
+distance = 74.0
+
+[sub_resource type="Resource" id="Resource_3iax2"]
+script = ExtResource("4_eb28n")
+kind = 1
+distance = 96.0
+
+[sub_resource type="Resource" id="Resource_kju54"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("-8", "+12")
+distance = 116.0
+
+[sub_resource type="Resource" id="Resource_ayg18"]
+script = ExtResource("6_006jq")
+enemy = ExtResource("5_j7vu6")
+x = -1.9
+count = 6
+distance = 140.0
+
+[sub_resource type="Resource" id="Resource_jkvnc"]
+script = ExtResource("7_oso3c")
+text = "Archers! Leave the red circles"
+distance = 148.0
+
+[sub_resource type="Resource" id="Resource_t3amj"]
+script = ExtResource("3_d70vp")
+x = -2.0
+count = 8
+distance = 160.0
+
+[sub_resource type="Resource" id="Resource_uma1v"]
+script = ExtResource("6_006jq")
+enemy = ExtResource("8_tyt3x")
+x = 2.0
+distance = 188.0
+
+[sub_resource type="Resource" id="Resource_fq1ib"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("-12", "x2")
+distance = 208.0
+
+[sub_resource type="Resource" id="Resource_comiu"]
+script = ExtResource("4_eb28n")
+kind = 1
+width = 2.3
+reach = 2.1
+swing_speed = 1.6
+distance = 230.0
+
+[sub_resource type="Resource" id="Resource_kona7"]
+script = ExtResource("7_oso3c")
+text = "Take the lotus to call Hanuman"
+distance = 236.0
+
+[sub_resource type="Resource" id="Resource_1t8pq"]
+script = ExtResource("9_r4jt2")
+x = -2.0
+distance = 252.0
+
+[sub_resource type="Resource" id="Resource_jjo5e"]
+script = ExtResource("6_006jq")
+enemy = ExtResource("10_0enrf")
+count = 2
+distance = 276.0
+
+[sub_resource type="Resource" id="Resource_o85j7"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("x2", "-20", "+25")
+distance = 300.0
+
+[sub_resource type="Resource" id="Resource_omu6a"]
+script = ExtResource("4_eb28n")
+kind = 5
+width = 1.1
+reach = 1.9
+flyer_count = 2
+distance = 334.0
+
+[sub_resource type="Resource" id="Resource_3yn6o"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("+20", "-25")
+distance = 356.0
+
+[sub_resource type="Resource" id="Resource_2oohp"]
+script = ExtResource("6_006jq")
+enemy = ExtResource("11_lq1we")
+x = -1.8
+count = 3
+distance = 392.0
+
+[sub_resource type="Resource" id="Resource_6ryiv"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("-30", "+15", "x2")
+distance = 412.0
+
+[sub_resource type="Resource" id="Resource_sdipj"]
+script = ExtResource("4_eb28n")
+x = -2.2
+width = 2.2
+distance = 434.0
+
+[sub_resource type="Resource" id="Resource_m0omo"]
+script = ExtResource("2_vnsl4")
+lanes = PackedStringArray("-15", "+20")
+distance = 450.0
+
+[sub_resource type="Resource" id="Resource_0f2hq"]
+script = ExtResource("6_006jq")
+enemy = ExtResource("5_j7vu6")
+count = 20
+distance = 474.0
+
+[resource]
+script = ExtResource("12_qptem")
+title = "March to the sea"
+note = "Dodge and fight"
+win_text = "The army reaches the shore"
+button_color = Color(0.7882353, 0.4509804, 0.101960786, 1)
+theme = ExtResource("13_eglud")
+length = 500.0
+speed = 12.0
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_w48k0")]([SubResource("Resource_tblpa"), SubResource("Resource_av371"), SubResource("Resource_rpya4"), SubResource("Resource_3iax2"), SubResource("Resource_kju54"), SubResource("Resource_ayg18"), SubResource("Resource_jkvnc"), SubResource("Resource_t3amj"), SubResource("Resource_uma1v"), SubResource("Resource_fq1ib"), SubResource("Resource_comiu"), SubResource("Resource_kona7"), SubResource("Resource_1t8pq"), SubResource("Resource_jjo5e"), SubResource("Resource_o85j7"), SubResource("Resource_omu6a"), SubResource("Resource_3yn6o"), SubResource("Resource_2oohp"), SubResource("Resource_6ryiv"), SubResource("Resource_sdipj"), SubResource("Resource_m0omo"), SubResource("Resource_0f2hq")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/ravan_arm.glb" id="1_71swp"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/ravan.glb" id="2_1jy8j"]
+[ext_resource type="Script" path="res://src/data/boss_data.gd" id="3_44gow"]
+
+[resource]
+script = ExtResource("3_44gow")
+display_name = "Ravan"
+body = ExtResource("2_1jy8j")
+arm = ExtResource("1_71swp")
+double_strike_every = 3

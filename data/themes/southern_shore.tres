@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ThemeData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/music/march.ogg" id="1_rf14p"]
+[ext_resource type="Script" path="res://src/data/theme_data.gd" id="2_dm1t7"]
+
+[resource]
+script = ExtResource("2_dm1t7")
+place = 3
+music = ExtResource("1_rf14p")
+sky_top = Color(0.8784, 0.5216, 0.2275, 1)
+sky_horizon = Color(1.0000, 0.8510, 0.5412, 1)
+clouds = 0.3
+sun_color = Color(1, 0.9411765, 0.7529412, 1)
+sun_energy = 2.6
+sun_angle = Vector2(30, -48)
+ambient_color = Color(1, 0.8509804, 0.65882355, 1)
+fog_color = Color(0.9647, 0.8118, 0.5647, 1)
+fog_begin = 45.0
+fog_end = 145.0
+ground_color = Color(0.8784, 0.7059, 0.4078, 1)
+soil_color = Color(0.8509804, 0.65882355, 0.40784314, 1)
+road_color = Color(0.7882, 0.5412, 0.2824, 1)
+kerb_color = Color(0.65882355, 0.4, 0.17254902, 1)
+paving = 2

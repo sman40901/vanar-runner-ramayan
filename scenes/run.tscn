@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/presentation/run_scene.gd" id="run"]
+[ext_resource type="Script" path="res://src/world/level_world.gd" id="world"]
+[ext_resource type="Script" path="res://src/presentation/chase_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://src/presentation/steering_input.gd" id="steering"]
+[ext_resource type="Script" path="res://src/presentation/actors/army_view.gd" id="army"]
+[ext_resource type="Script" path="res://src/presentation/actors/enemies_view.gd" id="enemies"]
+[ext_resource type="Script" path="res://src/presentation/elements/element_views.gd" id="elements"]
+[ext_resource type="Script" path="res://src/presentation/actors/strikes_view.gd" id="strikes"]
+[ext_resource type="Script" path="res://src/presentation/actors/hanuman_view.gd" id="hanuman"]
+[ext_resource type="Script" path="res://src/presentation/actors/boss_view.gd" id="boss"]
+[ext_resource type="Script" path="res://src/presentation/effects/puff_pool.gd" id="puffs"]
+[ext_resource type="Script" path="res://src/presentation/effects/run_feedback.gd" id="feedback"]
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+
+[node name="Run" type="Node3D" node_paths=PackedStringArray("world", "camera", "steering", "feedback", "puffs", "boss_view", "views")]
+script = ExtResource("run")
+world = NodePath("World")
+camera = NodePath("Camera")
+steering = NodePath("Steering")
+feedback = NodePath("Views/Feedback")
+puffs = NodePath("Views/Puffs")
+boss_view = NodePath("Views/Boss")
+views = [NodePath("Views/Army"), NodePath("Views/Enemies"), NodePath("Views/Elements"), NodePath("Views/Strikes"), NodePath("Views/Hanuman"), NodePath("Views/Boss"), NodePath("Views/Feedback"), NodePath("Views/Puffs")]
+
+[node name="World" type="Node3D" parent="." node_paths=PackedStringArray("environment", "sun")]
+script = ExtResource("world")
+environment = NodePath("Environment")
+sun = NodePath("Sun")
+
+[node name="Environment" type="WorldEnvironment" parent="World"]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="World"]
+shadow_enabled = true
+
+[node name="Views" type="Node3D" parent="."]
+
+[node name="Army" type="Node3D" parent="Views"]
+script = ExtResource("army")
+
+[node name="Enemies" type="Node3D" parent="Views"]
+script = ExtResource("enemies")
+
+[node name="Elements" type="Node3D" parent="Views"]
+script = ExtResource("elements")
+
+[node name="Strikes" type="Node3D" parent="Views"]
+script = ExtResource("strikes")
+
+[node name="Hanuman" type="Node3D" parent="Views"]
+script = ExtResource("hanuman")
+
+[node name="Boss" type="Node3D" parent="Views"]
+script = ExtResource("boss")
+
+[node name="Puffs" type="Node3D" parent="Views"]
+script = ExtResource("puffs")
+
+[node name="Feedback" type="Node3D" parent="Views" node_paths=PackedStringArray("puffs", "camera")]
+script = ExtResource("feedback")
+puffs = NodePath("../Puffs")
+camera = NodePath("../../Camera")
+
+[node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("camera")
+current = true
+far = 420.0
+near = 0.3
+
+[node name="Steering" type="Node" parent="."]
+script = ExtResource("steering")

@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_u33r7"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_7w2q6"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_qe020"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="4_nox2e"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="5_x4dw5"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_e38h1"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_x8i66"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_om2yb"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="9_mjajr"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="10_n2k4p"]
+[ext_resource type="Resource" path="res://data/themes/rishyamukha_hills.tres" id="11_m4jj4"]
+
+[sub_resource type="Resource" id="Resource_aymxt"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("+4", "+7")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_uhqpb"]
+script = ExtResource("3_qe020")
+x = 1.9
+distance = 54.0
+
+[sub_resource type="Resource" id="Resource_8segq"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("+5", "x2")
+distance = 74.0
+
+[sub_resource type="Resource" id="Resource_g7who"]
+script = ExtResource("4_nox2e")
+text = "Boulders roll down. Move aside!"
+distance = 82.0
+
+[sub_resource type="Resource" id="Resource_xh33c"]
+script = ExtResource("5_x4dw5")
+kind = 3
+x = -1.7
+width = 2.2
+distance = 126.0
+
+[sub_resource type="Resource" id="Resource_7kbpj"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("+12", "-6")
+distance = 146.0
+
+[sub_resource type="Resource" id="Resource_157qr"]
+script = ExtResource("7_x8i66")
+enemy = ExtResource("6_e38h1")
+distance = 170.0
+
+[sub_resource type="Resource" id="Resource_2ecu3"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("-10", "x2", "+12")
+distance = 194.0
+
+[sub_resource type="Resource" id="Resource_tsbnw"]
+script = ExtResource("5_x4dw5")
+kind = 3
+x = 1.7
+width = 2.2
+distance = 234.0
+
+[sub_resource type="Resource" id="Resource_m0hqe"]
+script = ExtResource("5_x4dw5")
+kind = 3
+x = -1.7
+width = 2.2
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_kbjit"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("+20", "-12")
+distance = 266.0
+
+[sub_resource type="Resource" id="Resource_s8sqb"]
+script = ExtResource("3_qe020")
+x = -2.0
+count = 10
+distance = 284.0
+
+[sub_resource type="Resource" id="Resource_dh5cy"]
+script = ExtResource("7_x8i66")
+enemy = ExtResource("8_om2yb")
+count = 1
+distance = 310.0
+
+[sub_resource type="Resource" id="Resource_3an66"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("+18", "x2")
+distance = 334.0
+
+[sub_resource type="Resource" id="Resource_dppx0"]
+script = ExtResource("7_x8i66")
+enemy = ExtResource("9_mjajr")
+x = -1.8
+count = 2
+distance = 372.0
+
+[sub_resource type="Resource" id="Resource_6bnl0"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("-20", "-10", "+15")
+distance = 392.0
+
+[sub_resource type="Resource" id="Resource_wlso5"]
+script = ExtResource("5_x4dw5")
+kind = 3
+x = 1.5
+width = 2.2
+distance = 430.0
+
+[sub_resource type="Resource" id="Resource_4hbix"]
+script = ExtResource("7_x8i66")
+enemy = ExtResource("6_e38h1")
+count = 14
+distance = 448.0
+
+[sub_resource type="Resource" id="Resource_sm15a"]
+script = ExtResource("2_7w2q6")
+lanes = PackedStringArray("x2", "+20")
+distance = 468.0
+
+[resource]
+script = ExtResource("10_n2k4p")
+title = "Rishyamukha hills"
+note = "Dodge the boulders"
+win_text = "The hills are crossed"
+button_color = Color(0.6039216, 0.45490196, 0.1882353, 1)
+theme = ExtResource("11_m4jj4")
+length = 488.0
+three_star_count = 130
+items = Array[ExtResource("1_u33r7")]([SubResource("Resource_aymxt"), SubResource("Resource_uhqpb"), SubResource("Resource_8segq"), SubResource("Resource_g7who"), SubResource("Resource_xh33c"), SubResource("Resource_7kbpj"), SubResource("Resource_157qr"), SubResource("Resource_2ecu3"), SubResource("Resource_tsbnw"), SubResource("Resource_m0hqe"), SubResource("Resource_kbjit"), SubResource("Resource_s8sqb"), SubResource("Resource_dh5cy"), SubResource("Resource_3an66"), SubResource("Resource_dppx0"), SubResource("Resource_6bnl0"), SubResource("Resource_wlso5"), SubResource("Resource_4hbix"), SubResource("Resource_sm15a")])

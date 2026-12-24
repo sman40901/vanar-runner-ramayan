@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/character.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/fur.png" id="fur_map"]
+[ext_resource type="Texture2D" path="res://assets/textures/gold.png" id="gold_map"]
+[ext_resource type="Texture2D" path="res://assets/textures/cloth.png" id="cloth_map"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/fur_map = ExtResource("fur_map")
+shader_parameter/gold_map = ExtResource("gold_map")
+shader_parameter/cloth_map = ExtResource("cloth_map")
+shader_parameter/strand_scale = 1.7
+shader_parameter/rim_light = 0.16

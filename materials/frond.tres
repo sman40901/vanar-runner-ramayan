@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/frond.png" id="shape_map"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/shape_map = ExtResource("shape_map")
+shader_parameter/has_shape = true
+shader_parameter/wind = 1.4

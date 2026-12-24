@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_j4s3o"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="2_aac56"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="3_6jjeb"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="4_e10p2"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="5_t64mu"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_f45cs"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_m5hsw"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="8_apxln"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="9_xlat6"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="10_febsb"]
+[ext_resource type="Resource" path="res://data/themes/kishkindha_forest.tres" id="11_qau4a"]
+
+[sub_resource type="Resource" id="Resource_8kusv"]
+script = ExtResource("2_aac56")
+text = "Drag to steer"
+
+[sub_resource type="Resource" id="Resource_g0hr5"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("+5", "+2")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_ll0o4"]
+script = ExtResource("2_aac56")
+text = "Break cages to free vanaras"
+distance = 42.0
+
+[sub_resource type="Resource" id="Resource_aqpte"]
+script = ExtResource("4_e10p2")
+x = -1.8
+count = 4
+distance = 62.0
+
+[sub_resource type="Resource" id="Resource_ipmht"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("x2", "+6")
+distance = 80.0
+
+[sub_resource type="Resource" id="Resource_i432a"]
+script = ExtResource("4_e10p2")
+x = 1.8
+distance = 98.0
+
+[sub_resource type="Resource" id="Resource_h7vjc"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("-8", "+12")
+distance = 118.0
+
+[sub_resource type="Resource" id="Resource_78l4v"]
+script = ExtResource("5_t64mu")
+x = -1.9
+width = 2.6
+distance = 142.0
+
+[sub_resource type="Resource" id="Resource_56aej"]
+script = ExtResource("2_aac56")
+text = "Your army fights one for one"
+distance = 148.0
+
+[sub_resource type="Resource" id="Resource_7pcnr"]
+script = ExtResource("7_m5hsw")
+enemy = ExtResource("6_f45cs")
+count = 10
+distance = 172.0
+
+[sub_resource type="Resource" id="Resource_biv6f"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("+10", "-5", "x2")
+distance = 196.0
+
+[sub_resource type="Resource" id="Resource_k7sly"]
+script = ExtResource("4_e10p2")
+x = -2.0
+count = 6
+distance = 216.0
+
+[sub_resource type="Resource" id="Resource_72fbk"]
+script = ExtResource("2_aac56")
+text = "War boars charge at you. Step aside!"
+distance = 226.0
+
+[sub_resource type="Resource" id="Resource_ck14o"]
+script = ExtResource("7_m5hsw")
+enemy = ExtResource("8_apxln")
+x = 1.9
+count = 2
+distance = 264.0
+
+[sub_resource type="Resource" id="Resource_etf28"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("+20", "-15", "+10")
+distance = 284.0
+
+[sub_resource type="Resource" id="Resource_gx273"]
+script = ExtResource("7_m5hsw")
+enemy = ExtResource("6_f45cs")
+count = 16
+distance = 312.0
+
+[sub_resource type="Resource" id="Resource_j30p7"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("x2", "+25")
+distance = 336.0
+
+[sub_resource type="Resource" id="Resource_2a113"]
+script = ExtResource("5_t64mu")
+x = 1.9
+width = 2.6
+distance = 360.0
+
+[sub_resource type="Resource" id="Resource_3gt68"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("-20", "+15")
+distance = 382.0
+
+[sub_resource type="Resource" id="Resource_p80lm"]
+script = ExtResource("2_aac56")
+text = "Each giant takes six vanaras"
+distance = 392.0
+
+[sub_resource type="Resource" id="Resource_4acp5"]
+script = ExtResource("7_m5hsw")
+enemy = ExtResource("9_xlat6")
+count = 3
+distance = 420.0
+
+[sub_resource type="Resource" id="Resource_jmaqk"]
+script = ExtResource("3_6jjeb")
+lanes = PackedStringArray("-10", "+20", "-10")
+distance = 440.0
+
+[resource]
+script = ExtResource("10_febsb")
+title = "Kishkindha forest"
+note = "Gather the army"
+win_text = "The army has gathered"
+theme = ExtResource("11_qau4a")
+length = 462.0
+speed = 10.5
+protected_vanaras = 1
+three_star_count = 115
+items = Array[ExtResource("1_j4s3o")]([SubResource("Resource_8kusv"), SubResource("Resource_g0hr5"), SubResource("Resource_ll0o4"), SubResource("Resource_aqpte"), SubResource("Resource_ipmht"), SubResource("Resource_i432a"), SubResource("Resource_h7vjc"), SubResource("Resource_78l4v"), SubResource("Resource_56aej"), SubResource("Resource_7pcnr"), SubResource("Resource_biv6f"), SubResource("Resource_k7sly"), SubResource("Resource_72fbk"), SubResource("Resource_ck14o"), SubResource("Resource_etf28"), SubResource("Resource_gx273"), SubResource("Resource_j30p7"), SubResource("Resource_2a113"), SubResource("Resource_3gt68"), SubResource("Resource_p80lm"), SubResource("Resource_4acp5"), SubResource("Resource_jmaqk")])

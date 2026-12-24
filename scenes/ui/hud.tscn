@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
+[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/icons/back.svg" id="back"]
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Count" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+theme_type_variation = &"CountLabel"
+text = "1"
+horizontal_alignment = 1
+
+[node name="Top" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Rows" type="VBoxContainer" parent="Top"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Bar" type="HBoxContainer" parent="Top/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Home" type="Button" parent="Top/Rows/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"RoundButton"
+tooltip_text = "Back to levels"
+icon = ExtResource("back")
+icon_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Top/Rows/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Sound" type="Button" parent="Top/Rows/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"RoundButton"
+tooltip_text = "Sound on or off"
+icon_alignment = 1
+
+[node name="Boss" type="VBoxContainer" parent="Top/Rows"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="Top/Rows/Boss"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BossLabel"
+horizontal_alignment = 1
+
+[node name="BossHealth" type="ProgressBar" parent="Top/Rows/Boss"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BossBar"
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Tip" type="Label" parent="Top/Rows"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"TipLabel"
+horizontal_alignment = 1

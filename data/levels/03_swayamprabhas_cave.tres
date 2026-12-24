@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_de0iv"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_2kgv6"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="3_7580c"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_5ry0q"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="5_j7y4l"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_gykk4"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_rogds"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_ksplk"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="9_uc5l0"]
+[ext_resource type="Resource" path="res://data/themes/swayamprabha_cave.tres" id="10_2ai6o"]
+
+[sub_resource type="Resource" id="Resource_25s7o"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("+8", "+3")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_pqig3"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("x2", "+5")
+distance = 54.0
+
+[sub_resource type="Resource" id="Resource_rlgv2"]
+script = ExtResource("3_7580c")
+text = "Rocks fall where you see a shadow"
+distance = 60.0
+
+[sub_resource type="Resource" id="Resource_0drh8"]
+script = ExtResource("4_5ry0q")
+kind = 4
+x = -1.8
+distance = 86.0
+
+[sub_resource type="Resource" id="Resource_f7xsu"]
+script = ExtResource("4_5ry0q")
+kind = 4
+x = 1.8
+distance = 98.0
+
+[sub_resource type="Resource" id="Resource_qs1au"]
+script = ExtResource("5_j7y4l")
+x = -2.0
+count = 6
+distance = 114.0
+
+[sub_resource type="Resource" id="Resource_7mwtt"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("-8", "+14")
+distance = 132.0
+
+[sub_resource type="Resource" id="Resource_ptar6"]
+script = ExtResource("7_rogds")
+enemy = ExtResource("6_gykk4")
+x = 1.9
+count = 6
+distance = 156.0
+
+[sub_resource type="Resource" id="Resource_d1ly6"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("x2", "+12")
+distance = 178.0
+
+[sub_resource type="Resource" id="Resource_qltch"]
+script = ExtResource("3_7580c")
+text = "Winged rakshasas snatch vanaras"
+distance = 184.0
+
+[sub_resource type="Resource" id="Resource_0v2o6"]
+script = ExtResource("4_5ry0q")
+kind = 5
+width = 1.1
+swing_speed = 1.3
+distance = 208.0
+
+[sub_resource type="Resource" id="Resource_5vhrd"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("+20", "-15", "+8")
+distance = 230.0
+
+[sub_resource type="Resource" id="Resource_rv6dq"]
+script = ExtResource("4_5ry0q")
+kind = 4
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_rsmjk"]
+script = ExtResource("5_j7y4l")
+x = 2.0
+count = 8
+distance = 264.0
+
+[sub_resource type="Resource" id="Resource_6ddxx"]
+script = ExtResource("7_rogds")
+enemy = ExtResource("8_ksplk")
+count = 3
+distance = 290.0
+
+[sub_resource type="Resource" id="Resource_u0th4"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("+25", "x2")
+distance = 314.0
+
+[sub_resource type="Resource" id="Resource_a1ism"]
+script = ExtResource("4_5ry0q")
+kind = 4
+x = 1.8
+distance = 336.0
+
+[sub_resource type="Resource" id="Resource_rn5pq"]
+script = ExtResource("4_5ry0q")
+kind = 4
+x = -1.8
+distance = 346.0
+
+[sub_resource type="Resource" id="Resource_ag1l2"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("-20", "+20")
+distance = 366.0
+
+[sub_resource type="Resource" id="Resource_ccxdc"]
+script = ExtResource("7_rogds")
+enemy = ExtResource("6_gykk4")
+count = 18
+distance = 392.0
+
+[sub_resource type="Resource" id="Resource_eopej"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("+15", "-25", "x2")
+distance = 416.0
+
+[sub_resource type="Resource" id="Resource_aw0tj"]
+script = ExtResource("4_5ry0q")
+kind = 5
+width = 1.1
+reach = 1.9
+flyer_count = 2
+distance = 442.0
+
+[sub_resource type="Resource" id="Resource_5v8cm"]
+script = ExtResource("2_2kgv6")
+lanes = PackedStringArray("+25", "-20")
+distance = 464.0
+
+[resource]
+script = ExtResource("9_uc5l0")
+title = "Swayamprabha's cave"
+note = "Watch the shadows"
+win_text = "Light at the end of the cave"
+button_color = Color(0.18431373, 0.42745098, 0.47058824, 1)
+theme = ExtResource("10_2ai6o")
+length = 490.0
+speed = 11.3
+two_star_count = 70
+three_star_count = 150
+items = Array[ExtResource("1_de0iv")]([SubResource("Resource_25s7o"), SubResource("Resource_pqig3"), SubResource("Resource_rlgv2"), SubResource("Resource_0drh8"), SubResource("Resource_f7xsu"), SubResource("Resource_qs1au"), SubResource("Resource_7mwtt"), SubResource("Resource_ptar6"), SubResource("Resource_d1ly6"), SubResource("Resource_qltch"), SubResource("Resource_0v2o6"), SubResource("Resource_5vhrd"), SubResource("Resource_rv6dq"), SubResource("Resource_rsmjk"), SubResource("Resource_6ddxx"), SubResource("Resource_u0th4"), SubResource("Resource_a1ism"), SubResource("Resource_rn5pq"), SubResource("Resource_ag1l2"), SubResource("Resource_ccxdc"), SubResource("Resource_eopej"), SubResource("Resource_aw0tj"), SubResource("Resource_5v8cm")])

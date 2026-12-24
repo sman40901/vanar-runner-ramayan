@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ThemeData" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/music/march.ogg" id="1_j2o40"]
+[ext_resource type="Script" path="res://src/data/theme_data.gd" id="2_1oied"]
+
+[resource]
+script = ExtResource("2_1oied")
+music = ExtResource("1_j2o40")
+clouds = 0.36
+sun_color = Color(1, 0.9137255, 0.7607843, 1)
+sun_energy = 2.6
+sun_angle = Vector2(40, -38)
+ambient_color = Color(0.7647059, 0.7882353, 0.7411765, 1)
+ambient_energy = 0.85
+fog_begin = 40.0
+fog_end = 150.0
+sky_top = Color(0.2471, 0.5255, 0.7686, 1)
+sky_horizon = Color(0.9647, 0.8941, 0.7216, 1)
+fog_color = Color(0.7686, 0.8588, 0.8392, 1)

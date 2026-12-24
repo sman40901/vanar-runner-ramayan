@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelCatalog" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="1_ea5ot"]
+[ext_resource type="Resource" path="res://data/levels/01_kishkindha_forest.tres" id="2_2o8l1"]
+[ext_resource type="Resource" path="res://data/levels/02_rishyamukha_hills.tres" id="3_34tb5"]
+[ext_resource type="Resource" path="res://data/levels/03_swayamprabhas_cave.tres" id="4_63c5t"]
+[ext_resource type="Resource" path="res://data/levels/04_march_to_sea.tres" id="5_4cnyv"]
+[ext_resource type="Resource" path="res://data/levels/05_ram_setu.tres" id="6_181ui"]
+[ext_resource type="Resource" path="res://data/levels/06_five_days_of_setu.tres" id="7_bkmxd"]
+[ext_resource type="Resource" path="res://data/levels/07_suvela_by_moonlight.tres" id="8_4l3fm"]
+[ext_resource type="Resource" path="res://data/levels/08_gates_of_lanka.tres" id="9_enf67"]
+[ext_resource type="Resource" path="res://data/levels/09_kumbhakarna.tres" id="10_bur64"]
+[ext_resource type="Resource" path="res://data/levels/10_ravan.tres" id="11_4nu6w"]
+[ext_resource type="Script" path="res://src/data/level_catalog.gd" id="12_8hj7r"]
+
+[resource]
+script = ExtResource("12_8hj7r")
+levels = Array[ExtResource("1_ea5ot")]([ExtResource("2_2o8l1"), ExtResource("3_34tb5"), ExtResource("4_63c5t"), ExtResource("5_4cnyv"), ExtResource("6_181ui"), ExtResource("7_bkmxd"), ExtResource("8_4l3fm"), ExtResource("9_enf67"), ExtResource("10_bur64"), ExtResource("11_4nu6w")])

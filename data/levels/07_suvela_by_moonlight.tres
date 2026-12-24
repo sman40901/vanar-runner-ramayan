@@ -1,0 +1,150 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_nm3q1"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_pmxyx"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="3_yms4e"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="4_tek8u"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="5_cdihh"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_fomh7"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="7_ywfr5"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="8_gfsdx"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_jamha"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_j0il1"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="11_omhqv"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="12_e7t62"]
+[ext_resource type="Resource" path="res://data/themes/suvela_night.tres" id="13_i4eny"]
+
+[sub_resource type="Resource" id="Resource_i016d"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("+10", "+4")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_v5ry5"]
+script = ExtResource("3_yms4e")
+text = "Magic gates swap sides. Look twice!"
+distance = 40.0
+
+[sub_resource type="Resource" id="Resource_3rmr0"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("x2", "-4")
+swaps_sides = true
+distance = 64.0
+
+[sub_resource type="Resource" id="Resource_tya62"]
+script = ExtResource("4_tek8u")
+x = 2.0
+count = 7
+distance = 82.0
+
+[sub_resource type="Resource" id="Resource_pdpvu"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("-8", "+15")
+swaps_sides = true
+distance = 104.0
+
+[sub_resource type="Resource" id="Resource_yjnf2"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("5_cdihh")
+x = -2.0
+count = 3
+distance = 140.0
+
+[sub_resource type="Resource" id="Resource_c45v2"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("+12", "x2")
+distance = 160.0
+
+[sub_resource type="Resource" id="Resource_qrjcn"]
+script = ExtResource("7_ywfr5")
+kind = 5
+width = 1.1
+reach = 1.9
+flyer_count = 2
+distance = 186.0
+
+[sub_resource type="Resource" id="Resource_ga15i"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("+20", "-15")
+swaps_sides = true
+distance = 208.0
+
+[sub_resource type="Resource" id="Resource_521qu"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("8_gfsdx")
+x = 1.9
+count = 8
+distance = 234.0
+
+[sub_resource type="Resource" id="Resource_alcc4"]
+script = ExtResource("9_jamha")
+x = 2.0
+distance = 252.0
+
+[sub_resource type="Resource" id="Resource_nyf1y"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("10_j0il1")
+count = 2
+distance = 276.0
+
+[sub_resource type="Resource" id="Resource_y50st"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("-15", "x2")
+swaps_sides = true
+distance = 300.0
+
+[sub_resource type="Resource" id="Resource_ntwb5"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("11_omhqv")
+x = 1.8
+count = 3
+distance = 338.0
+
+[sub_resource type="Resource" id="Resource_tqny5"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("+10", "-20", "+25")
+distance = 358.0
+
+[sub_resource type="Resource" id="Resource_nmjwl"]
+script = ExtResource("7_ywfr5")
+kind = 3
+x = -1.6
+width = 2.2
+distance = 392.0
+
+[sub_resource type="Resource" id="Resource_rhct3"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("5_cdihh")
+x = 2.0
+count = 7
+distance = 416.0
+
+[sub_resource type="Resource" id="Resource_nuqvh"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("x2", "-30")
+swaps_sides = true
+distance = 436.0
+
+[sub_resource type="Resource" id="Resource_yl5uh"]
+script = ExtResource("6_fomh7")
+enemy = ExtResource("8_gfsdx")
+count = 12
+distance = 464.0
+
+[sub_resource type="Resource" id="Resource_bmccs"]
+script = ExtResource("2_pmxyx")
+lanes = PackedStringArray("+20", "-20")
+swaps_sides = true
+distance = 486.0
+
+[resource]
+script = ExtResource("12_e7t62")
+title = "Suvela by moonlight"
+note = "Gates that swap sides"
+win_text = "Lanka lies below the hill"
+button_color = Color(0.22745098, 0.2901961, 0.5254902, 1)
+theme = ExtResource("13_i4eny")
+length = 505.0
+speed = 12.2
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_nm3q1")]([SubResource("Resource_i016d"), SubResource("Resource_v5ry5"), SubResource("Resource_3rmr0"), SubResource("Resource_tya62"), SubResource("Resource_pdpvu"), SubResource("Resource_yjnf2"), SubResource("Resource_c45v2"), SubResource("Resource_qrjcn"), SubResource("Resource_ga15i"), SubResource("Resource_521qu"), SubResource("Resource_alcc4"), SubResource("Resource_nyf1y"), SubResource("Resource_y50st"), SubResource("Resource_ntwb5"), SubResource("Resource_tqny5"), SubResource("Resource_nmjwl"), SubResource("Resource_rhct3"), SubResource("Resource_nuqvh"), SubResource("Resource_yl5uh"), SubResource("Resource_bmccs")])

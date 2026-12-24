@@ -1,0 +1,8 @@
+{
+  "name": "vanara-asset-sculptor",
+  "private": true,
+  "description": "Generates every 3D model in assets/models. Run: npm install && npm run build",
+  "type": "commonjs",
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "meshoptimizer": "0.21.0", "three": "0.128.0" }
+}

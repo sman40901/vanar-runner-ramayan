@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/city_door.glb" id="1_i8jjc"]
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_lgukq"]
+
+[resource]
+script = ExtResource("2_lgukq")
+display_name = "City door"
+model = ExtResource("1_i8jjc")
+spacing = 0.0
+is_door = true

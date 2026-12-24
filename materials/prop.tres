@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/prop.gdshader" id="shader"]
+[ext_resource type="CompressedTexture2DArray" path="res://assets/textures/prop_layers.png" id="detail_maps"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise_map"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/detail_maps = ExtResource("detail_maps")
+shader_parameter/noise_map = ExtResource("noise_map")
+shader_parameter/glow_energy = 2.2
+shader_parameter/moss = 0.0

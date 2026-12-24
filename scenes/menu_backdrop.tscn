@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/presentation/menu_backdrop.gd" id="backdrop"]
+[ext_resource type="Script" path="res://src/world/level_world.gd" id="world"]
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+
+[node name="MenuBackdrop" type="Node3D" node_paths=PackedStringArray("world", "camera")]
+script = ExtResource("backdrop")
+world = NodePath("World")
+camera = NodePath("Camera")
+
+[node name="World" type="Node3D" parent="." node_paths=PackedStringArray("environment", "sun")]
+script = ExtResource("world")
+environment = NodePath("Environment")
+sun = NodePath("Sun")
+
+[node name="Environment" type="WorldEnvironment" parent="World"]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="World"]
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+far = 420.0
+near = 0.3

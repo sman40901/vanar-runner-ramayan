@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/fur_shell.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="strand_map"]
+[ext_resource type="Texture2D" path="res://assets/textures/fur.png" id="fur_map"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/strand_map = ExtResource("strand_map")
+shader_parameter/fur_map = ExtResource("fur_map")
+shader_parameter/fur_length = 0.036
+shader_parameter/strand_density = 5.0

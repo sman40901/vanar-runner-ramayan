@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ridge.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock.png" id="rock_map"]
+[ext_resource type="Texture2D" path="res://assets/textures/noise.png" id="noise_map"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/rock_map = ExtResource("rock_map")
+shader_parameter/noise_map = ExtResource("noise_map")

@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_ccnv0"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_51l57"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_xcf2h"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="4_87npg"]
+[ext_resource type="Script" path="res://src/data/items/island_data.gd" id="5_pam4u"]
+[ext_resource type="Script" path="res://src/data/items/gap_item.gd" id="6_4bpbm"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="7_iv2x5"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_n36p4"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="9_w0n5g"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_fchch"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="11_7aesk"]
+[ext_resource type="Resource" path="res://data/themes/ram_setu.tres" id="12_kc6ww"]
+
+[sub_resource type="Resource" id="Resource_r82j0"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("+10", "+6")
+distance = 32.0
+
+[sub_resource type="Resource" id="Resource_4o122"]
+script = ExtResource("3_xcf2h")
+x = -2.0
+count = 6
+distance = 50.0
+
+[sub_resource type="Resource" id="Resource_sbcrc"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("+8", "x2")
+distance = 68.0
+
+[sub_resource type="Resource" id="Resource_a6qb4"]
+script = ExtResource("4_87npg")
+text = "One vanara places each row and holds it"
+distance = 76.0
+
+[sub_resource type="Resource" id="Resource_5ftq4"]
+script = ExtResource("6_4bpbm")
+distance = 92.0
+
+[sub_resource type="Resource" id="Resource_fd8k6"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("-6", "+12")
+distance = 126.0
+
+[sub_resource type="Resource" id="Resource_so28j"]
+script = ExtResource("3_xcf2h")
+x = 2.0
+count = 8
+distance = 144.0
+
+[sub_resource type="Resource" id="Resource_k6dlg"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("x2", "-10", "+10")
+distance = 162.0
+
+[sub_resource type="Resource" id="Resource_xwfey"]
+script = ExtResource("4_87npg")
+text = "Step on the rocks to save vanaras"
+distance = 170.0
+
+[sub_resource type="Resource" id="Resource_g24s1"]
+script = ExtResource("5_pam4u")
+start = 6.0
+length = 8.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_kd6mm"]
+script = ExtResource("6_4bpbm")
+rows = 19
+islands = Array[ExtResource("5_pam4u")]([SubResource("Resource_g24s1")])
+distance = 186.0
+
+[sub_resource type="Resource" id="Resource_fu35n"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("+18", "-15")
+distance = 230.0
+
+[sub_resource type="Resource" id="Resource_vlfj2"]
+script = ExtResource("7_iv2x5")
+kind = 5
+width = 1.1
+reach = 1.9
+flyer_count = 2
+distance = 254.0
+
+[sub_resource type="Resource" id="Resource_4n4wx"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("+30", "x2")
+distance = 276.0
+
+[sub_resource type="Resource" id="Resource_moti6"]
+script = ExtResource("5_pam4u")
+start = 3.0
+length = 7.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_s3172"]
+script = ExtResource("5_pam4u")
+start = 14.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_7flkc"]
+script = ExtResource("6_4bpbm")
+rows = 22
+islands = Array[ExtResource("5_pam4u")]([SubResource("Resource_moti6"), SubResource("Resource_s3172")])
+distance = 298.0
+
+[sub_resource type="Resource" id="Resource_cyh0m"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("-25", "+15", "-10")
+distance = 344.0
+
+[sub_resource type="Resource" id="Resource_rlm3e"]
+script = ExtResource("9_w0n5g")
+enemy = ExtResource("8_n36p4")
+x = -2.0
+count = 6
+distance = 378.0
+
+[sub_resource type="Resource" id="Resource_006fa"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("+25", "-20")
+distance = 398.0
+
+[sub_resource type="Resource" id="Resource_01fgw"]
+script = ExtResource("9_w0n5g")
+enemy = ExtResource("10_fchch")
+count = 3
+distance = 424.0
+
+[sub_resource type="Resource" id="Resource_h8o1f"]
+script = ExtResource("2_51l57")
+lanes = PackedStringArray("x2", "-30", "+30")
+distance = 448.0
+
+[sub_resource type="Resource" id="Resource_sqqwp"]
+script = ExtResource("5_pam4u")
+start = 7.0
+length = 7.0
+x = 2.1
+
+[sub_resource type="Resource" id="Resource_thbui"]
+script = ExtResource("5_pam4u")
+start = 20.0
+length = 8.0
+x = -2.1
+
+[sub_resource type="Resource" id="Resource_hxkq7"]
+script = ExtResource("6_4bpbm")
+rows = 34
+islands = Array[ExtResource("5_pam4u")]([SubResource("Resource_sqqwp"), SubResource("Resource_thbui")])
+distance = 470.0
+
+[resource]
+script = ExtResource("11_7aesk")
+title = "Ram Setu"
+note = "Build the bridge"
+win_text = "The bridge touches Lanka"
+button_color = Color(0.05882353, 0.49803922, 0.56078434, 1)
+theme = ExtResource("12_kc6ww")
+length = 530.0
+speed = 11.5
+two_star_count = 90
+three_star_count = 180
+items = Array[ExtResource("1_ccnv0")]([SubResource("Resource_r82j0"), SubResource("Resource_4o122"), SubResource("Resource_sbcrc"), SubResource("Resource_a6qb4"), SubResource("Resource_5ftq4"), SubResource("Resource_fd8k6"), SubResource("Resource_so28j"), SubResource("Resource_k6dlg"), SubResource("Resource_xwfey"), SubResource("Resource_kd6mm"), SubResource("Resource_fu35n"), SubResource("Resource_vlfj2"), SubResource("Resource_4n4wx"), SubResource("Resource_7flkc"), SubResource("Resource_cyh0m"), SubResource("Resource_rlm3e"), SubResource("Resource_006fa"), SubResource("Resource_01fgw"), SubResource("Resource_h8o1f"), SubResource("Resource_hxkq7")])

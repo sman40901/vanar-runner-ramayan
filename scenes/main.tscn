@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/main.gd" id="main"]
+[ext_resource type="Resource" path="res://data/level_catalog.tres" id="catalog"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_panel.tscn" id="result"]
+
+[node name="Main" type="Node"]
+script = ExtResource("main")
+catalog = ExtResource("catalog")
+
+[node name="Stage" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="Interface" instance=ExtResource("hud")]
+unique_name_in_owner = true
+visible = false
+
+[node name="MainMenu" parent="Interface" instance=ExtResource("menu")]
+unique_name_in_owner = true
+
+[node name="ResultPanel" parent="Interface" instance=ExtResource("result")]
+unique_name_in_owner = true
+visible = false

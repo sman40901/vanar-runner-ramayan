@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/bosses/ravan.tres" id="1_uxrgv"]
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="2_lf85a"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="3_3gl0w"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_cm1u3"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="5_71e35"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="6_6jk7m"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_186jy"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_we3uj"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_bv0a0"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="10_mqmbw"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="11_da4jn"]
+[ext_resource type="Resource" path="res://data/enemies/door.tres" id="12_eqk7n"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="13_hp0vq"]
+[ext_resource type="Resource" path="res://data/themes/ravan_palace.tres" id="14_6v52m"]
+
+[sub_resource type="Resource" id="Resource_l65uu"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("-5", "+12")
+distance = 32.0
+
+[sub_resource type="Resource" id="Resource_8vinc"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("x2", "-8", "+8")
+distance = 52.0
+
+[sub_resource type="Resource" id="Resource_ytiww"]
+script = ExtResource("4_cm1u3")
+kind = 2
+x = -1.8
+width = 3.0
+distance = 74.0
+
+[sub_resource type="Resource" id="Resource_lvef0"]
+script = ExtResource("5_71e35")
+x = 2.0
+count = 10
+distance = 90.0
+
+[sub_resource type="Resource" id="Resource_uyptg"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("+22", "-12")
+swaps_sides = true
+distance = 110.0
+
+[sub_resource type="Resource" id="Resource_p4mbg"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("6_6jk7m")
+x = 2.0
+count = 4
+distance = 146.0
+
+[sub_resource type="Resource" id="Resource_v2o7l"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("+30", "x2")
+distance = 166.0
+
+[sub_resource type="Resource" id="Resource_k0bnx"]
+script = ExtResource("4_cm1u3")
+kind = 1
+reach = 2.1
+swing_speed = 2.0
+distance = 188.0
+
+[sub_resource type="Resource" id="Resource_gpkxk"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("8_we3uj")
+count = 3
+distance = 212.0
+
+[sub_resource type="Resource" id="Resource_t3mbk"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("-20", "+28")
+distance = 234.0
+
+[sub_resource type="Resource" id="Resource_ksofx"]
+script = ExtResource("4_cm1u3")
+kind = 5
+width = 1.1
+reach = 1.8
+swing_speed = 1.6
+flyer_count = 2
+distance = 260.0
+
+[sub_resource type="Resource" id="Resource_55cmk"]
+script = ExtResource("9_bv0a0")
+x = -2.0
+distance = 276.0
+
+[sub_resource type="Resource" id="Resource_22bey"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("10_mqmbw")
+count = 36
+distance = 302.0
+
+[sub_resource type="Resource" id="Resource_2sabu"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("x2", "+40")
+distance = 326.0
+
+[sub_resource type="Resource" id="Resource_oh3sa"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("11_da4jn")
+x = -1.8
+count = 4
+distance = 364.0
+
+[sub_resource type="Resource" id="Resource_fs20e"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("x2", "-30")
+swaps_sides = true
+distance = 384.0
+
+[sub_resource type="Resource" id="Resource_alcsl"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("12_eqk7n")
+count = 22
+distance = 410.0
+
+[sub_resource type="Resource" id="Resource_pbx7q"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("+40", "-30", "+20")
+distance = 430.0
+
+[sub_resource type="Resource" id="Resource_cn7fi"]
+script = ExtResource("7_186jy")
+enemy = ExtResource("6_6jk7m")
+x = -2.0
+count = 7
+distance = 466.0
+
+[sub_resource type="Resource" id="Resource_c8ivq"]
+script = ExtResource("3_3gl0w")
+lanes = PackedStringArray("+45", "x2")
+distance = 486.0
+
+[sub_resource type="Resource" id="Resource_l6k6r"]
+script = ExtResource("4_cm1u3")
+kind = 2
+x = 1.8
+width = 3.0
+fire_offset = 0.3
+distance = 508.0
+
+[resource]
+script = ExtResource("13_hp0vq")
+title = "Ravan"
+note = "The final battle"
+win_text = "Ram's arrow defeats Ravan"
+button_color = Color(0.2901961, 0.078431375, 0.21176471, 1)
+theme = ExtResource("14_6v52m")
+length = 535.0
+speed = 12.8
+two_star_count = 90
+three_star_count = 180
+boss = ExtResource("1_uxrgv")
+items = Array[ExtResource("2_lf85a")]([SubResource("Resource_l65uu"), SubResource("Resource_8vinc"), SubResource("Resource_ytiww"), SubResource("Resource_lvef0"), SubResource("Resource_uyptg"), SubResource("Resource_p4mbg"), SubResource("Resource_v2o7l"), SubResource("Resource_k0bnx"), SubResource("Resource_gpkxk"), SubResource("Resource_t3mbk"), SubResource("Resource_ksofx"), SubResource("Resource_55cmk"), SubResource("Resource_22bey"), SubResource("Resource_2sabu"), SubResource("Resource_oh3sa"), SubResource("Resource_fs20e"), SubResource("Resource_alcsl"), SubResource("Resource_pbx7q"), SubResource("Resource_cn7fi"), SubResource("Resource_c8ivq"), SubResource("Resource_l6k6r")])
