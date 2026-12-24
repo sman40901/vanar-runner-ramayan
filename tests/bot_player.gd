@@ -24,7 +24,7 @@ func _init(skill: String, random_seed: int) -> void:
 ## Plays a whole level and returns the finished run.
 static func play(level: LevelData, skill: String, random_seed: int, dt := 1.0 / 60.0) -> RunSimulation:
 	var run := RunSimulation.new(level, random_seed)
-	var bot := BotPlayer.new(skill, random_seed)
+	var bot := new(skill, random_seed)
 	while run.phase == RunSimulation.Phase.RUNNING and run.time < 120.0:
 		bot.think(run, dt)
 		run.step(dt)
