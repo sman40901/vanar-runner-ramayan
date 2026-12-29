@@ -1,7 +1,10 @@
-## Shows models up close, side by side.
+## Shows characters up close, side by side, at a chosen moment of a movement.
 ## Set AIM in the environment to look at another height, in metres.
-## Run:  godot --path . tests/gallery.tscn -- <picture.jpg> <distance> <model>[@degrees] [...]
+## Run:  godot --path . tests/gallery.tscn -- <picture.jpg> <distance> <character>:<movement>:<seconds>[@degrees] [...]
+## For example:  ... -- rama.jpg 5 rama:special:0.8@150 hanuman:idle:0
 extends Node3D
+
+const HEIGHT := 2.0
 
 
 func _ready() -> void:
@@ -11,11 +14,12 @@ func _ready() -> void:
 	$Environment.environment.fog_enabled = false
 	var count := args.size() - 2
 	for i in count:
-		var figure := Figure.new(ModelLibrary.mesh(args[i + 2].get_slice("@", 0)))
-		add_child(figure)
-		figure.position.x = (i - (count - 1) / 2.0) * far * 0.42
-		figure.rotation_degrees.y = args[i + 2].get_slice("@", 1).to_float() if "@" in args[i + 2] else 150.0
-		figure.set_pose(0.9, 0.35, 0.0)
+		var wanted := args[i + 2].get_slice("@", 0).split(":")
+		var actor := Actor.named(wanted[0], HEIGHT)
+		add_child(actor)
+		actor.position.x = (i - (count - 1) / 2.0) * far * 0.42
+		actor.rotation_degrees.y = args[i + 2].get_slice("@", 1).to_float() if "@" in args[i + 2] else 150.0
+		actor.show_moment(wanted[1], wanted[2].to_float())
 	var aim := OS.get_environment("AIM").to_float() if OS.has_environment("AIM") else far * 0.27
 	$Camera.position = Vector3(0, aim + far * 0.09, far)
 	$Camera.look_at(Vector3(0, aim, 0))

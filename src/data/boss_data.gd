@@ -6,8 +6,13 @@ extends Resource
 enum Hero { RAM, LAKSHMAN, HANUMAN }
 
 @export var display_name := ""
-@export var body: PackedScene
-@export var arm: PackedScene
+## A rigged character from assets/models/cast.
+@export var model: PackedScene
+@export var height := 8.0
+@export var blow := &"attack_1"
+@export var double_blow := &"attack_2"
+## The part of the movement, from 0 to 1, at which the blow lands.
+@export var blow_lands_at := 0.5
 ## Every n-th blow hits both sides at once. 0 never does.
 @export var double_strike_every := 0
 ## Seconds of peace between two blows.

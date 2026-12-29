@@ -8,7 +8,7 @@
 [ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_e38h1"]
 [ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_x8i66"]
 [ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_om2yb"]
-[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="9_mjajr"]
+[ext_resource type="Resource" path="res://data/enemies/wild_beast.tres" id="9_mjajr"]
 [ext_resource type="Script" path="res://src/data/level_data.gd" id="10_n2k4p"]
 [ext_resource type="Resource" path="res://data/themes/rishyamukha_hills.tres" id="11_m4jj4"]
 

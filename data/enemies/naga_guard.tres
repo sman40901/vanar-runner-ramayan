@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/characters/naga.glb" id="1_7mw6r"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crowds/cave_demon.res" id="1_7mw6r"]
 [ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_xq7lc"]
 
 [resource]

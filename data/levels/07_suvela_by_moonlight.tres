@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="8_gfsdx"]
 [ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_jamha"]
 [ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_j0il1"]
-[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="11_omhqv"]
+[ext_resource type="Resource" path="res://data/enemies/wild_beast.tres" id="11_omhqv"]
 [ext_resource type="Script" path="res://src/data/level_data.gd" id="12_e7t62"]
 [ext_resource type="Resource" path="res://data/themes/suvela_night.tres" id="13_i4eny"]
 

@@ -3,7 +3,8 @@ class_name EnemyData
 extends Resource
 
 @export var display_name := ""
-@export var model: PackedScene
+## A crowd model from assets/models/crowds. Doors have none.
+@export var model: Mesh
 ## Vanaras that one of them takes down.
 @export var strength := 1
 @export var size := 1.0

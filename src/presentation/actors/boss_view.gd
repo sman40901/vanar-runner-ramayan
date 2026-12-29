@@ -1,12 +1,11 @@
-## The boss, his swinging arms, the red areas he is about to hit and the stones thrown at him.
+## The boss, his blows, the red areas he is about to hit and the stones thrown at him.
 class_name BossView
 extends RunView
 
-const SIZE := 4.1
-const SHOULDER := Vector3(1.2, 6.02, 0)
 const BEHIND_FINISH := 13.0
-const ARM_UP := -2.8
-const ARM_DOWN := -1.0
+## How fast he plays his movements. A giant moves slowly.
+const PACE := 0.6
+const TURN := 0.35   # towards the side he strikes, in radians
 const MAX_STONES := 60
 
 class Stone:
@@ -17,7 +16,9 @@ class Stone:
 signal appeared_or_vanished(at: Vector3)
 
 var _body: Node3D
-var _arms := {}   # side (-1 or 1) -> Node3D
+var _actor: Actor
+var _blow := &""
+var _since_blow := 0.0
 var _zones: Array[MeshInstance3D] = []
 var _stones: Array[Stone] = []
 var _stone_meshes: MultiMeshInstance3D
@@ -31,16 +32,9 @@ func bind(simulation: RunSimulation) -> void:
 	_body = Node3D.new()
 	_body.position.z = -run.level.length - BEHIND_FINISH
 	add_child(_body)
-	var figure := Figure.new(ModelLibrary.mesh_of(run.level.boss.body), SIZE)
-	figure.rotation.y = PI
-	_body.add_child(figure)
-	for side in [-1, 1]:
-		var arm := Node3D.new()
-		arm.position = Vector3(SHOULDER.x * side, SHOULDER.y, 0)
-		arm.rotation.z = side * 0.16
-		arm.add_child(Figure.new(ModelLibrary.mesh_of(run.level.boss.arm), SIZE))
-		_body.add_child(arm)
-		_arms[side] = arm
+	_actor = Actor.new(run.level.boss.model, run.level.boss.height)
+	_actor.rotation.y = PI
+	_body.add_child(_actor)
 	_light_up()
 	for i in 2:
 		var zone := Shapes.decal(ModelLibrary.material("danger_area"))
@@ -77,18 +71,18 @@ func refresh(dt: float) -> void:
 		appeared_or_vanished.emit(_body.position + Vector3(0, 4, 2))
 	if not near:
 		return
-	_body.position.y = absf(sin(run.time * 2.0)) * 0.12
 	_show_danger()
-	_swing_arms(dt)
 	_throw_stones(dt)
 	if _fall_time >= 0.0:
 		_fall_time += dt
-		_body.rotation.x = -minf(1.5, _fall_time * _fall_time * 2.0)
+		_actor.show_moment(&"dead", _fall_time * PACE)
+	else:
+		_fight(dt)
 
 
 ## Where the final arrow has to land.
 func heart() -> Vector3:
-	return Vector3(0, 5.2, -run.level.length - BEHIND_FINISH + 0.9)
+	return Vector3(0, run.level.boss.height * 0.6, -run.level.length - BEHIND_FINISH + 0.9)
 
 
 func fall() -> void:
@@ -104,19 +98,26 @@ func _show_danger() -> void:
 			_zones[i].position = Vector3(fight.danger_xs[i], 0.04, -run.distance + 1.0)
 
 
-func _swing_arms(dt: float) -> void:
-	for side: int in _arms:
-		var arm: Node3D = _arms[side]
-		if run.boss and run.boss.is_striking() and _strikes_with(side):
-			arm.rotation.x = ARM_UP * clampf((1.05 - run.boss.danger_time_left) * 2.0, 0.0, 1.0)
-		elif arm.rotation.x < ARM_DOWN:   # the blow itself
-			arm.rotation.x = ARM_DOWN
-		else:
-			arm.rotation.x *= 1.0 - minf(1.0, dt * 4.0)
-
-
-func _strikes_with(side: int) -> bool:
-	return run.boss.danger_xs.size() > 1 or (run.boss.danger_xs[0] < 0.0) == (side < 0)
+## Swings so that the blow lands exactly when the red area does, then goes back to waiting.
+func _fight(dt: float) -> void:
+	var boss := run.level.boss
+	var turn := 0.0
+	if run.boss and run.boss.is_striking() and run.phase == RunSimulation.Phase.RUNNING:
+		_blow = boss.double_blow if run.boss.danger_xs.size() > 1 else boss.blow
+		_since_blow = -run.boss.danger_time_left
+		turn = -signf(run.boss.danger_xs[0]) * TURN if run.boss.danger_xs.size() == 1 else 0.0
+	else:
+		_since_blow += dt
+	_actor.rotation.y = lerp_angle(_actor.rotation.y, PI + turn, minf(1.0, dt * 6.0))
+	var moment := 0.0
+	if _blow:
+		moment = _actor.length_of(_blow) * boss.blow_lands_at + _since_blow * PACE
+		if moment > _actor.length_of(_blow):
+			_blow = &""
+	if _blow and moment > 0.0:
+		_actor.show_moment(_blow, moment)
+	else:
+		_actor.show_loop(&"idle", run.time * PACE)
 
 
 func _throw_stones(dt: float) -> void:

@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="5_t64mu"]
 [ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_f45cs"]
 [ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_m5hsw"]
-[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="8_apxln"]
+[ext_resource type="Resource" path="res://data/enemies/wild_beast.tres" id="8_apxln"]
 [ext_resource type="Resource" path="res://data/enemies/giant.tres" id="9_xlat6"]
 [ext_resource type="Script" path="res://src/data/level_data.gd" id="10_febsb"]
 [ext_resource type="Resource" path="res://data/themes/kishkindha_forest.tres" id="11_qau4a"]
@@ -77,7 +77,7 @@ distance = 216.0
 
 [sub_resource type="Resource" id="Resource_72fbk"]
 script = ExtResource("2_aac56")
-text = "War boars charge at you. Step aside!"
+text = "Wild beasts charge at you. Step aside!"
 distance = 226.0
 
 [sub_resource type="Resource" id="Resource_ck14o"]

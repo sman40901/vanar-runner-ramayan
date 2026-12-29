@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/characters/atikaya_arm.glb" id="1_ol23r"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/atikaya.glb" id="2_ph6pu"]
+[ext_resource type="PackedScene" path="res://assets/models/cast/atikaya.glb" id="2_ph6pu"]
 [ext_resource type="Script" path="res://src/data/boss_data.gd" id="3_rcdk6"]
 
 [resource]
 script = ExtResource("3_rcdk6")
 display_name = "Atikaya"
-body = ExtResource("2_ph6pu")
-arm = ExtResource("1_ol23r")
+model = ExtResource("2_ph6pu")
+height = 8.2
+
 double_strike_every = 4
 hero = 1
 warning = "Stay out of the red until Lakshman arrives!"

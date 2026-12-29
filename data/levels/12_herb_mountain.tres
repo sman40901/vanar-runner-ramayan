@@ -4,11 +4,11 @@
 [ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_rvrii"]
 [ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_cexp7"]
 [ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_xslt6"]
-[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="5_dtt40"]
+[ext_resource type="Resource" path="res://data/enemies/wild_beast.tres" id="5_dtt40"]
 [ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_wofrq"]
 [ext_resource type="Resource" path="res://data/enemies/giant.tres" id="7_p62pq"]
 [ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="8_jol3k"]
-[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="9_llhrr"]
+[ext_resource type="Resource" path="res://data/enemies/lanka_soldier.tres" id="9_llhrr"]
 [ext_resource type="Script" path="res://src/data/level_data.gd" id="10_18eu7"]
 [ext_resource type="Resource" path="res://data/themes/herb_mountain.tres" id="11_jhdrs"]
 

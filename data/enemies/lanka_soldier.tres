@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/crowds/lanka_soldier.res" id="1_odym4"]
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_o8r4q"]
+
+[resource]
+script = ExtResource("2_o8r4q")
+display_name = "Soldier of Lanka"
+model = ExtResource("1_odym4")
+size = 1.05

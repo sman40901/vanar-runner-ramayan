@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="BossData" format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/characters/indrajit_arm.glb" id="1_mytji"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/indrajit.glb" id="2_m5utf"]
+[ext_resource type="PackedScene" path="res://assets/models/cast/indrajit.glb" id="2_m5utf"]
 [ext_resource type="Script" path="res://src/data/boss_data.gd" id="3_i8gl6"]
 
 [resource]
 script = ExtResource("3_i8gl6")
 display_name = "Indrajit"
-body = ExtResource("2_m5utf")
-arm = ExtResource("1_mytji")
+model = ExtResource("2_m5utf")
+height = 7.6
+blow = &"attack_3"
 double_strike_every = 3
 rest = 1.6
 hides = true

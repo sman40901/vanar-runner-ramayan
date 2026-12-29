@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/characters/elephant.glb" id="1_ugpo7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crowds/war_elephant.res" id="1_ugpo7"]
 [ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_ahnyp"]
 
 [resource]

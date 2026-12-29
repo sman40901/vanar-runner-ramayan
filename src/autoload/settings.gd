@@ -42,13 +42,6 @@ func view_distance() -> float:
 	return [95.0, 120.0, 150.0][quality]
 
 
-## Layers of fur on the heroes.
-func fur_layers() -> int:
-	if is_old_renderer():
-		return 0
-	return [0, 3, 6][quality]
-
-
 ## True on phones without Vulkan, where Godot falls back to OpenGL.
 func is_old_renderer() -> bool:
 	return RenderingServer.get_current_rendering_method() == "gl_compatibility"
@@ -56,6 +49,11 @@ func is_old_renderer() -> bool:
 
 func shadows_on() -> bool:
 	return quality != Quality.LOW
+
+
+## Real shadows for hundreds of vanaras are too much for phones. The soft round shadows under their feet stay.
+func crowd_shadows() -> bool:
+	return quality == Quality.HIGH
 
 
 func glow_on() -> bool:

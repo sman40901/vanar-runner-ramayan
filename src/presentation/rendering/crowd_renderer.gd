@@ -1,4 +1,4 @@
-## Draws many copies of one figure in a single draw call. Each copy has its own running phase, pose and fur tint.
+## Draws many copies of one figure in a single draw call. Each copy has its own phase, movement and brightness.
 ## Use it every frame: begin(), put() for each figure, finish().
 class_name CrowdRenderer
 extends MultiMeshInstance3D
@@ -26,14 +26,16 @@ func _init(model: Mesh, capacity: int, model_scale := 1.0) -> void:
 	_buffer.resize(capacity * FLOATS_EACH)
 	_buffer.fill(1.0)
 	custom_aabb = EVERYWHERE
+	if not Settings.crowd_shadows():
+		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func begin() -> void:
 	_count = 0
 
 
-## `turn` is in radians; 0 faces away from the camera. `cheer` from 0 to 1 raises the arms.
-func put(at: Vector3, phase: float, size := 1.0, turn := 0.0, run := 1.0, cheer := 0.0, tint := 1.0) -> void:
+## `turn` is in radians; 0 faces away from the camera. `run` 1 shows the moving clip and 0 the resting one.
+func put(at: Vector3, phase: float, size := 1.0, turn := 0.0, run := 1.0, tint := 1.0) -> void:
 	if _count == _capacity:
 		return
 	var s := size * _model_scale
@@ -53,7 +55,7 @@ func put(at: Vector3, phase: float, size := 1.0, turn := 0.0, run := 1.0, cheer 
 	_buffer[i + 11] = at.z
 	_buffer[i + POSE_AT] = phase
 	_buffer[i + POSE_AT + 1] = run
-	_buffer[i + POSE_AT + 2] = cheer
+	_buffer[i + POSE_AT + 2] = 0.0
 	_buffer[i + POSE_AT + 3] = tint
 	_count += 1
 

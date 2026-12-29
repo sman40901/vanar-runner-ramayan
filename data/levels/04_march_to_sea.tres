@@ -10,7 +10,7 @@
 [ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_tyt3x"]
 [ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_r4jt2"]
 [ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_0enrf"]
-[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="11_lq1we"]
+[ext_resource type="Resource" path="res://data/enemies/wild_beast.tres" id="11_lq1we"]
 [ext_resource type="Script" path="res://src/data/level_data.gd" id="12_qptem"]
 [ext_resource type="Resource" path="res://data/themes/southern_shore.tres" id="13_eglud"]
 

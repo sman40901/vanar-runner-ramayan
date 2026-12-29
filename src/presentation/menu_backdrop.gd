@@ -2,19 +2,19 @@
 class_name MenuBackdrop
 extends Node3D
 
-const HERO_SIZE := 5.8
+const HERO_HEIGHT := 11.5
 const HERO_AT := Vector3(1.0, -2.6, -31)
 
 @export var world: LevelWorld
 @export var camera: Camera3D
 
-var _hero: Figure
+var _hero: Actor
 var _time := 0.0
 
 
 func show_place(level: LevelData) -> void:
 	world.build(level)
-	_hero = Figure.new(ModelLibrary.mesh("characters/hanuman_standing"), HERO_SIZE, 0.03)
+	_hero = Actor.named("hanuman", HERO_HEIGHT)
 	_hero.position = HERO_AT
 	_hero.rotation.y = PI - 0.18
 	add_child(_hero)
@@ -46,4 +46,4 @@ func _process(delta: float) -> void:
 	camera.position = Vector3(sin(_time * 0.12) * 0.7, 3.1, 10)
 	camera.look_at(camera.position + Vector3(-camera.position.x * 0.03, -0.235 if tall else -0.2, -1.0))   # looks down a little, so the hero stands above the level list
 	if _hero:
-		_hero.set_pose(sin(_time * 0.9) * 0.12, 0.12, 0.0)
+		_hero.show_loop(&"idle", _time * 0.6)

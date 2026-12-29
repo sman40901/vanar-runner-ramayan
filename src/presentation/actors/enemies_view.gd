@@ -5,6 +5,7 @@ extends RunView
 const ENEMY_SCALE := 0.7
 const SEE_AHEAD := 110.0
 const CROWD_LIMIT := 90
+const RESTING_PACE := 4.0
 const FLYER_SIZE := 1.25
 const TAG_RED := Color("8c1d2f")
 
@@ -21,10 +22,10 @@ func bind(simulation: RunSimulation) -> void:
 		if not enemy:
 			continue
 		if not enemy.data.is_door and enemy.data not in _crowds:
-			_crowds[enemy.data] = CrowdRenderer.new(ModelLibrary.mesh_of(enemy.data.model), CROWD_LIMIT, ENEMY_SCALE)
+			_crowds[enemy.data] = CrowdRenderer.new(enemy.data.model, CROWD_LIMIT, ENEMY_SCALE)
 			add_child(_crowds[enemy.data])
 		_add_tag(enemy)
-	_flyers = CrowdRenderer.new(ModelLibrary.mesh("characters/flyer"), 12, ENEMY_SCALE)
+	_flyers = CrowdRenderer.new(ModelLibrary.crowd("giant_bat"), 12, ENEMY_SCALE)
 	_shadows = BlobShadows.new(120)
 	add_child(_flyers)
 	add_child(_shadows)
@@ -69,7 +70,7 @@ func _draw_group(enemy: EnemyElement) -> void:
 	var crowd: CrowdRenderer = _crowds[enemy.data]
 	for member in enemy.members:
 		var at := Vector3(member.x, 0.0, member.y - enemy.distance + lunge)
-		var phase: float = member.z + (run.time * pace if moves else sin(run.time * 1.6 + member.z) * 0.3)
+		var phase: float = member.z + run.time * (pace if moves else RESTING_PACE)
 		crowd.put(at, phase, enemy.data.size, PI, 1.0 if moves else 0.0)
 		_shadows.put(at, 0.3 * enemy.data.size)
 

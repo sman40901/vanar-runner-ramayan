@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/characters/archer.glb" id="1_s0slf"]
+[ext_resource type="ArrayMesh" path="res://assets/models/crowds/rakshasa_archer.res" id="1_s0slf"]
 [ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_8gvap"]
 
 [resource]

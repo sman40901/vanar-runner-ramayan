@@ -7,7 +7,8 @@ func build() -> void:
 	# The captured vanaras look out between the bars.
 	for i in 3:
 		var angle := i * TAU / 3.0 + 0.5
-		var vanara := Figure.new(ModelLibrary.mesh("characters/vanara_far"), 0.5, 0.0)
+		var vanara := Shapes.instance(ModelLibrary.crowd("vanara_far"), null, false)
+		vanara.scale = Vector3.ONE * 0.5
 		vanara.position = Vector3(cos(angle) * 0.36, 0.14, sin(angle) * 0.36)
 		vanara.rotation.y = PI + (i - 1) * 0.5
 		add_child(vanara)

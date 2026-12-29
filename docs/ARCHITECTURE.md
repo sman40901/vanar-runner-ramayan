@@ -29,7 +29,9 @@ data/*.tres ──► RunSimulation ──(state, signals)──► views, camer
 
 ## Drawing hundreds of vanaras
 
-`CrowdRenderer` draws a whole crowd in one call. Each vanara carries four numbers: running phase, effort, cheer and fur tint. `shaders/include/character_pose.gdshaderinc` moves legs, arms and tail from those numbers on the graphics chip. The commander and Hanuman are single `Figure`s with real fur: the same surface drawn several times, each layer a little higher.
+`CrowdRenderer` draws a whole crowd in one call. A phone can't move hundreds of skeletons, so `tools/cast_baker` turns each rigged character into a light model with a motion texture: one column for each vertex, one row for each frame of two movements. `shaders/crowd_figure.gdshader` reads the right row. Each figure carries its phase, whether it moves or rests, and its brightness.
+
+Characters who stand alone (the commander, Hanuman, Ram, Lakshman and the great enemies) are `Actor`s: the original rigged models from `assets/models/cast/`. The view that owns an actor chooses the moment of the movement, so a boss's blow lands exactly when the red area does.
 
 Scenery is placed by `Scatter` in blocks of 36 metres. Blocks behind the camera or lost in the haze are not drawn.
 
@@ -40,11 +42,11 @@ Scenery is placed by `Scatter` in blocks of 36 metres. Blocks behind the camera 
 2. Write its rule in `src/simulation/elements/`, extending `TrapElement`, and create it in `ElementFactory`.
 3. Write its picture in `src/presentation/elements/`, extending `ElementView`, and create it in `ElementViews`.
 
-**A new enemy** needs no code: add an `EnemyData` file with a model, strength, size and speed.
+**A new enemy** needs no code: add the character to the list in `tools/cast_baker/bake_crowds.gd`, bake it, and add an `EnemyData` file with that model, strength, size and speed.
 
 **A new great enemy**
-1. Sculpt it in `tools/asset_sculptor/champions.js`, as a body and an arm.
-2. Add a `BossData` file in `data/bosses/`: its strength, how it attacks, what it shouts and which `hero` ends the fight. `FinaleView` then shows that hero in front of the army, and the arrow or leap that ends the fight.
+1. Put its rigged `.glb` in `assets/models/cast/`. It needs the movements `idle`, `dead` and an attack.
+2. Add a `BossData` file in `data/bosses/`: its model, height and strength, how it attacks and at which part of the movement the blow lands, what it shouts and which `hero` ends the fight. `FinaleView` then shows that hero in front of the army, and the arrow or leap that ends the fight.
 
 **A new level:** add a `LevelData` file in `data/levels/` and put it in `data/level_catalog.tres`. The order in the catalog is the order in the menu. `SaveGame` remembers results by the name of the level, so levels can be moved without losing them.
 
@@ -55,12 +57,11 @@ Scenery is placed by `Scatter` in blocks of 36 metres. Blocks behind the camera 
 
 ## Models, textures and sounds
 
-- `tools/asset_sculptor`: sculpts every model. `npm install`, then `node build.js` or `node build.js captain temple`.
+- The characters come from the ramayan-goldenaxe project (`assets/models/*.glb` there). Single characters are copied to `assets/models/cast/`; crowds are made with `godot --headless --path . -s tools/cast_baker/bake_crowds.gd -- <that folder>`.
+- `tools/asset_sculptor`: sculpts the scenery and props. `npm install`, then `node build.js` or `node build.js palm temple`.
 - `tools/texture_painter/make_textures.py`: paints the textures (needs numpy and Pillow).
 - `tools/audio_synth/make_audio.py`: makes the sounds (needs numpy). The music is then turned into `.ogg`.
 
-To use a model from an artist instead, replace the `.glb` file of the same name. Characters stand 2 units high, face -Z, and carry limb data in their texture coordinates; `sculpt.js` describes it.
-
 ## Graphics quality
 
-`Settings` holds three levels. Low turns off real shadows, fur layers and glow, draws at 70 % size and thins out plants. Phones start on Balanced.
+`Settings` holds three levels. Low turns off real shadows and glow, draws at 70 % size and thins out plants. Phones start on Balanced, where crowds have soft round shadows instead of real ones.
