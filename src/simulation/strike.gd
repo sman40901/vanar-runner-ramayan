@@ -9,6 +9,8 @@ var x := 0.0
 var time := 0.0
 ## The archers who shot. Lightning has none.
 var archers: EnemyElement
+## Arrows that fall from above, shot by nobody in sight.
+var from_sky := false
 
 
 func _init(target_x: float, source: EnemyElement = null) -> void:
@@ -17,7 +19,7 @@ func _init(target_x: float, source: EnemyElement = null) -> void:
 
 
 func is_lightning() -> bool:
-	return archers == null
+	return archers == null and not from_sky
 
 
 func progress() -> float:

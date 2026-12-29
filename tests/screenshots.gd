@@ -1,5 +1,6 @@
 ## Plays to chosen moments and saves pictures of them.
 ## Run:  godot --path . tests/screenshots.tscn -- <output folder> <level>:<metres> [<level>:<metres> ...]
+## Boss levels also know <level>:fight<seconds> and <level>:end<seconds>, for example 20:end1.2
 ## Set QUALITY to 0, 1 or 2 in the environment to choose the graphics setting.
 extends Node
 
@@ -25,10 +26,10 @@ func _shoot() -> void:
 		scene.start(catalog.levels[number - 1], 5)
 		var built := Time.get_ticks_msec()
 		var bot := BotPlayer.new("careful", 5)
-		while scene.run.distance < shot.get_slice(":", 1).to_float() and scene.run.time < 100.0 and scene.run.phase != RunSimulation.Phase.LOST:
+		while not _is_reached(scene.run, shot.get_slice(":", 1)) and scene.run.time < 100.0 and scene.run.phase != RunSimulation.Phase.LOST:
 			bot.think(scene.run, 1.0 / 30.0)
 			scene.run.step(1.0 / 30.0)
-			if scene.run.phase == RunSimulation.Phase.WON and scene.run.time_since_end > 1.0:
+			if scene.run.phase == RunSimulation.Phase.WON and scene.run.time_since_end > 5.0:
 				break
 		var played := Time.get_ticks_msec()
 		for i in FRAMES:
@@ -40,3 +41,11 @@ func _shoot() -> void:
 		print(shot, " army ", scene.run.army.size(), " triangles ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " ms to build/play/draw ", built - began, " ", played - built, " ", Time.get_ticks_msec() - played)
 		scene.free()
 	get_tree().quit()
+
+
+func _is_reached(run: RunSimulation, moment: String) -> bool:
+	if moment.begins_with("fight"):
+		return run.boss != null and run.time > moment.trim_prefix("fight").to_float() + run.level.length / run.level.speed
+	if moment.begins_with("end"):
+		return run.phase == RunSimulation.Phase.WON and run.time_since_end >= moment.trim_prefix("end").to_float() - FRAMES / 30.0
+	return run.distance >= moment.to_float()

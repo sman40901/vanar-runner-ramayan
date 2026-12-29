@@ -42,6 +42,12 @@ Scenery is placed by `Scatter` in blocks of 36 metres. Blocks behind the camera 
 
 **A new enemy** needs no code: add an `EnemyData` file with a model, strength, size and speed.
 
+**A new great enemy**
+1. Sculpt it in `tools/asset_sculptor/champions.js`, as a body and an arm.
+2. Add a `BossData` file in `data/bosses/`: its strength, how it attacks, what it shouts and which `hero` ends the fight. `FinaleView` then shows that hero in front of the army, and the arrow or leap that ends the fight.
+
+**A new level:** add a `LevelData` file in `data/levels/` and put it in `data/level_catalog.tres`. The order in the catalog is the order in the menu. `SaveGame` remembers results by the name of the level, so levels can be moved without losing them.
+
 **A new place**
 1. Add it to `ThemeData.Place` and give it a profile in `TerrainField`, ridges in `Horizon` and a cover in `GroundBuilder`.
 2. Write its scenery in `src/world/places/` and create it in `LevelWorld`.

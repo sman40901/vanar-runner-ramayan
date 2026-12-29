@@ -9,6 +9,10 @@ const RIDGES := {
 	ThemeData.Place.SHORE: [[230, 26, 0.8, 0.65, "d9a878"], [185, 14, 1.2, 0.4, "c98f56"]],
 	ThemeData.Place.SETU: [[235, 24, 0.9, 0.7, "8fc0c0"], [200, 13, 1.4, 0.45, "6fa593"]],
 	ThemeData.Place.CAVE: [[150, 34, 1.6, 0.35, "1c3a42"]],
+	ThemeData.Place.SNOW: [[240, 92, 1.0, 0.45, "e6eef8"], [200, 58, 1.3, 0.3, "c3d2e4"], [165, 26, 1.6, 0.2, "a9bbcf"]],
+	ThemeData.Place.GROVE: [[215, 34, 0.9, 0.55, "3d4a5e"], [170, 20, 1.6, 0.3, "2c3a3c"]],
+	ThemeData.Place.BATTLEFIELD: [[235, 40, 0.8, 0.6, "8a6a62"], [195, 16, 1.2, 0.45, "7a5a4c"]],
+	ThemeData.Place.PATALA: [[150, 38, 1.8, 0.3, "3a1016"]],
 	ThemeData.Place.LANKA: [[235, 44, 0.8, 0.45, "5a2136"], [190, 18, 1.3, 0.3, "4a1626"]],
 }
 const ARC := 1.25   # radians to each side
@@ -25,6 +29,7 @@ func _init(context: WorldContext) -> void:
 	match context.theme.place:
 		ThemeData.Place.LANKA: _add_city(64, 185.0, 0.52)
 		ThemeData.Place.SETU: _add_city(26, 175.0, 0.32)
+		ThemeData.Place.BATTLEFIELD: _add_city(40, 182.0, 0.42)
 
 
 func _add_ridge(radius: float, height: float, roughness: float, haze: float, color: Color) -> void:
@@ -65,7 +70,7 @@ func _add_city(count: int, distance: float, size: float) -> void:
 		multimesh.instance_count = count / 2
 		for i in multimesh.instance_count:
 			var u := (i + _context.rng.randf()) / multimesh.instance_count * 2.0 - 1.0
-			var angle := u * (0.95 if _context.theme.place == ThemeData.Place.LANKA else 0.32)
+			var angle := u * (0.32 if _context.theme.place == ThemeData.Place.SETU else 0.95)
 			var middle := 1.0 - absf(u)
 			var s := size * _context.rng.randf_range(3.2, 5.0) * (0.75 + middle * 0.9)
 			var r := distance + _context.rng.randf_range(-12.0, 16.0)

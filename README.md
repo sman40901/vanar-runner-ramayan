@@ -1,6 +1,6 @@
 # Vanara Army
 
-A Ramayana crowd runner made with Godot 4.8. Lead one commander, grow an army of vanaras, build the Ram Setu and face Kumbhakarna and Ravan. Ten levels.
+A Ramayana crowd runner made with Godot 4.8. Lead one commander, grow an army of vanaras, build the Ram Setu and fight through the war of Lanka. Twenty levels, with Ravan as the last. When a great enemy is beaten, Ram, Lakshman or Hanuman appears and strikes the final blow.
 
 ## Open it
 
@@ -49,7 +49,7 @@ godot --path . tests/screenshots.tscn -- <folder> 5:205 9:300
 
 If you changed a script in `src/data/`, delete the folder `.godot/exported` before you export. Godot keeps old converted level files there and would reuse them.
 
-After every export, also check the finished build itself, from a folder outside the project. It compares all saved values with the project and plays the ten levels:
+After every export, also check the finished build itself, from a folder outside the project. It compares all saved values with the project and plays the twenty levels:
 
 ```
 godot --headless --main-pack <path to VanaraArmy.exe> -s <path to this project>/tests/build_check.gd

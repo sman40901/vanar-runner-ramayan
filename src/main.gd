@@ -3,8 +3,6 @@ extends Node
 
 const RUN_SCENE := preload("res://scenes/run.tscn")
 const BACKDROP_SCENE := preload("res://scenes/menu_backdrop.tscn")
-const RESULT_DELAY_WIN := 1.8
-const RESULT_DELAY_LOSS := 0.9
 
 @export var catalog: LevelCatalog
 
@@ -79,8 +77,8 @@ func _on_run_finished(won: bool, title: String, text: String) -> void:
 	var finished_run := _run_scene
 	var army_size := finished_run.run.army.size()
 	if won:
-		SaveGame.record_win(_level_index, army_size)
-	await get_tree().create_timer(RESULT_DELAY_WIN if won else RESULT_DELAY_LOSS).timeout
+		SaveGame.record_win(finished_run.run.level, army_size)
+	await get_tree().create_timer(finished_run.ending_seconds(won)).timeout
 	if _run_scene != finished_run:   # the player has already left
 		return
 	_hud.hide()

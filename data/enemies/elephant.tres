@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/elephant.glb" id="1_ugpo7"]
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_ahnyp"]
+
+[resource]
+script = ExtResource("2_ahnyp")
+display_name = "War elephants"
+model = ExtResource("1_ugpo7")
+strength = 12
+size = 2.1
+spacing = 1.5
+charge_speed = 1.6

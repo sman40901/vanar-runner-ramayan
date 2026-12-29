@@ -1,0 +1,160 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_kskxy"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_aanhr"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="3_3fms8"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="4_qq6v5"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="5_lksm7"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_u5krt"]
+[ext_resource type="Resource" path="res://data/enemies/door.tres" id="7_ebxaf"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_mvcr8"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_0hvs0"]
+[ext_resource type="Resource" path="res://data/enemies/elephant.tres" id="10_p30iw"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="11_3kcw1"]
+[ext_resource type="Resource" path="res://data/themes/burning_lanka.tres" id="12_hq55x"]
+
+[sub_resource type="Resource" id="Resource_3lup4"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("+10", "-4", "+6")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_3ysfe"]
+script = ExtResource("3_3fms8")
+kind = 2
+x = -1.8
+width = 3.0
+distance = 56.0
+
+[sub_resource type="Resource" id="Resource_t61lj"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("x2", "+12")
+distance = 76.0
+
+[sub_resource type="Resource" id="Resource_sqc08"]
+script = ExtResource("3_3fms8")
+kind = 2
+x = 1.8
+width = 3.0
+fire_offset = 0.4
+distance = 96.0
+
+[sub_resource type="Resource" id="Resource_sph7r"]
+script = ExtResource("4_qq6v5")
+x = -2.0
+count = 8
+distance = 112.0
+
+[sub_resource type="Resource" id="Resource_c5nuh"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("-15", "+18")
+distance = 130.0
+
+[sub_resource type="Resource" id="Resource_7ljja"]
+script = ExtResource("6_u5krt")
+enemy = ExtResource("5_lksm7")
+x = 1.8
+count = 8
+distance = 156.0
+
+[sub_resource type="Resource" id="Resource_pyhui"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("+25", "x2")
+distance = 178.0
+
+[sub_resource type="Resource" id="Resource_birka"]
+script = ExtResource("3_3fms8")
+kind = 2
+x = -1.8
+width = 3.0
+fire_offset = 0.2
+distance = 200.0
+
+[sub_resource type="Resource" id="Resource_dbjko"]
+script = ExtResource("3_3fms8")
+kind = 2
+x = 1.8
+width = 3.0
+fire_offset = 0.7
+distance = 212.0
+
+[sub_resource type="Resource" id="Resource_q1vqx"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("-25", "+20", "-10")
+distance = 232.0
+
+[sub_resource type="Resource" id="Resource_h57th"]
+script = ExtResource("6_u5krt")
+enemy = ExtResource("7_ebxaf")
+count = 22
+distance = 262.0
+
+[sub_resource type="Resource" id="Resource_y2sxt"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("x2", "+30")
+distance = 286.0
+
+[sub_resource type="Resource" id="Resource_57wv3"]
+script = ExtResource("6_u5krt")
+enemy = ExtResource("8_mvcr8")
+x = -1.9
+count = 7
+distance = 314.0
+
+[sub_resource type="Resource" id="Resource_kqfxs"]
+script = ExtResource("9_0hvs0")
+x = 1.9
+distance = 332.0
+
+[sub_resource type="Resource" id="Resource_r54gi"]
+script = ExtResource("6_u5krt")
+enemy = ExtResource("10_p30iw")
+count = 3
+distance = 356.0
+
+[sub_resource type="Resource" id="Resource_tc3ya"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("+35", "-40")
+distance = 380.0
+
+[sub_resource type="Resource" id="Resource_svwow"]
+script = ExtResource("3_3fms8")
+kind = 2
+width = 3.0
+fire_offset = 0.5
+distance = 400.0
+
+[sub_resource type="Resource" id="Resource_ak8t3"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("x2", "-30")
+distance = 422.0
+
+[sub_resource type="Resource" id="Resource_dugne"]
+script = ExtResource("6_u5krt")
+enemy = ExtResource("5_lksm7")
+count = 34
+distance = 450.0
+
+[sub_resource type="Resource" id="Resource_jwhv5"]
+script = ExtResource("2_aanhr")
+lanes = PackedStringArray("+30", "+45")
+distance = 474.0
+
+[sub_resource type="Resource" id="Resource_xiyos"]
+script = ExtResource("3_3fms8")
+kind = 1
+reach = 2.1
+swing_speed = 2.2
+distance = 496.0
+
+[resource]
+script = ExtResource("11_3kcw1")
+title = "Lanka burns"
+note = "The torch attack"
+win_text = "The golden city is in flames"
+button_color = Color(0.72156864, 0.2627451, 0.101960786, 1)
+theme = ExtResource("12_hq55x")
+length = 525.0
+speed = 12.7
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_kskxy")]([SubResource("Resource_3lup4"), SubResource("Resource_3ysfe"), SubResource("Resource_t61lj"), SubResource("Resource_sqc08"), SubResource("Resource_sph7r"), SubResource("Resource_c5nuh"), SubResource("Resource_7ljja"), SubResource("Resource_pyhui"), SubResource("Resource_birka"), SubResource("Resource_dbjko"), SubResource("Resource_q1vqx"), SubResource("Resource_h57th"), SubResource("Resource_y2sxt"), SubResource("Resource_57wv3"), SubResource("Resource_kqfxs"), SubResource("Resource_r54gi"), SubResource("Resource_tc3ya"), SubResource("Resource_svwow"), SubResource("Resource_ak8t3"), SubResource("Resource_dugne"), SubResource("Resource_jwhv5"), SubResource("Resource_xiyos")])

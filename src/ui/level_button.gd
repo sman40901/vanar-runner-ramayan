@@ -16,7 +16,7 @@ func show_level(index: int, level: LevelData) -> void:
 	_title.text = level.title
 	_note.text = level.note
 	_paint(level.button_color)
-	var best := SaveGame.best_army(index)
+	var best := SaveGame.best_army(level)
 	var earned := level.stars_for(best) if best > 0 else 0
 	for i in _stars.get_child_count():
 		(_stars.get_child(i) as TextureRect).texture = STAR_FULL if i < earned else STAR_EMPTY

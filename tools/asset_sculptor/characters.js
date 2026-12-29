@@ -115,4 +115,4 @@ M.ravan=()=>{const D={fine:1,gold:1,muscle:1.22,fur:'#8a5f48',light:'#9c6f55',sk
     const L=.42;if(i%2)h.push([tube,'#6b4a2a',w[0],w[1]+.12,w[2]-.03,.012,.6,.012],[spike,'#d8dade',w[0],w[1]+.5,w[2]-.03,.035,.16,.012]);else h.push([box,'#d8dade',w[0],w[1]+.27,w[2]-.03,.05,L,.012],[spike,'#d8dade',w[0],w[1]+.53,w[2]-.03,.035,.1,.012],[box,GD,w[0],w[1]+.05,w[2]-.03,.14,.03,.03])}
   mukut(h,y,1.15);halo(h,y+.02);belt(h);collar(h);return{p,h,step:0.0125,tri:34000}};
 
-module.exports=M;
+module.exports={models:M,kit:{warrior,mukut,halo,belt,collar,cape,horns,bossArm,bald,stub}};

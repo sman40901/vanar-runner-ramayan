@@ -46,7 +46,7 @@ static func _sky(theme: ThemeData, environment: Environment) -> void:
 	material.set_shader_parameter(&"cloud_color", theme.cloud_color)
 	material.set_shader_parameter(&"cloud_amount", theme.clouds)
 	material.set_shader_parameter(&"stars", 1.0 if theme.is_night else 0.0)
-	material.set_shader_parameter(&"disc_size", 0.0 if theme.place == ThemeData.Place.CAVE or theme.is_storm else (0.085 if theme.is_night else 0.035))
+	material.set_shader_parameter(&"disc_size", 0.0 if theme.place in [ThemeData.Place.CAVE, ThemeData.Place.PATALA] or theme.is_storm else (0.085 if theme.is_night else 0.035))
 	var sky := Sky.new()
 	sky.sky_material = material
 	sky.radiance_size = Sky.RADIANCE_SIZE_128

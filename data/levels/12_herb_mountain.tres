@@ -1,0 +1,155 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_0mklf"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_rvrii"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_cexp7"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_xslt6"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="5_dtt40"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_wofrq"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="7_p62pq"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="8_jol3k"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="9_llhrr"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="10_18eu7"]
+[ext_resource type="Resource" path="res://data/themes/herb_mountain.tres" id="11_jhdrs"]
+
+[sub_resource type="Resource" id="Resource_s1t7s"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("x2", "+9")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_2lo4s"]
+script = ExtResource("3_cexp7")
+x = -2.1
+count = 6
+distance = 54.0
+
+[sub_resource type="Resource" id="Resource_t4ltp"]
+script = ExtResource("4_xslt6")
+kind = 3
+x = 1.6
+distance = 76.0
+
+[sub_resource type="Resource" id="Resource_fm6cs"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("+14", "-8", "+6")
+distance = 96.0
+
+[sub_resource type="Resource" id="Resource_haskc"]
+script = ExtResource("4_xslt6")
+kind = 4
+x = -1.6
+distance = 116.0
+
+[sub_resource type="Resource" id="Resource_qiofa"]
+script = ExtResource("4_xslt6")
+kind = 4
+x = 1.6
+distance = 128.0
+
+[sub_resource type="Resource" id="Resource_7iue5"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("x2", "-12")
+distance = 148.0
+
+[sub_resource type="Resource" id="Resource_o0due"]
+script = ExtResource("6_wofrq")
+enemy = ExtResource("5_dtt40")
+x = -1.8
+count = 3
+distance = 174.0
+
+[sub_resource type="Resource" id="Resource_0oe2u"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("+18", "+26")
+distance = 196.0
+
+[sub_resource type="Resource" id="Resource_aiert"]
+script = ExtResource("4_xslt6")
+kind = 3
+x = -1.7
+distance = 218.0
+
+[sub_resource type="Resource" id="Resource_dipsd"]
+script = ExtResource("4_xslt6")
+kind = 3
+x = 1.7
+distance = 230.0
+
+[sub_resource type="Resource" id="Resource_fhg14"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("-25", "x2")
+swaps_sides = true
+distance = 252.0
+
+[sub_resource type="Resource" id="Resource_lft73"]
+script = ExtResource("3_cexp7")
+x = 2.2
+count = 10
+distance = 272.0
+
+[sub_resource type="Resource" id="Resource_v8cem"]
+script = ExtResource("6_wofrq")
+enemy = ExtResource("7_p62pq")
+count = 3
+distance = 298.0
+
+[sub_resource type="Resource" id="Resource_bi7b3"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("+30", "-25", "+15")
+distance = 322.0
+
+[sub_resource type="Resource" id="Resource_0a3us"]
+script = ExtResource("8_jol3k")
+x = -1.8
+distance = 338.0
+
+[sub_resource type="Resource" id="Resource_xrabd"]
+script = ExtResource("4_xslt6")
+width = 3.4
+distance = 358.0
+
+[sub_resource type="Resource" id="Resource_vhghh"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("x2", "+35")
+distance = 380.0
+
+[sub_resource type="Resource" id="Resource_ifpiw"]
+script = ExtResource("4_xslt6")
+kind = 4
+x = 1.5
+distance = 400.0
+
+[sub_resource type="Resource" id="Resource_3pip8"]
+script = ExtResource("6_wofrq")
+enemy = ExtResource("5_dtt40")
+x = 1.8
+distance = 430.0
+
+[sub_resource type="Resource" id="Resource_0b2y5"]
+script = ExtResource("2_rvrii")
+lanes = PackedStringArray("-35", "+30")
+distance = 452.0
+
+[sub_resource type="Resource" id="Resource_1fnpd"]
+script = ExtResource("6_wofrq")
+enemy = ExtResource("9_llhrr")
+count = 28
+distance = 478.0
+
+[sub_resource type="Resource" id="Resource_n8sep"]
+script = ExtResource("4_xslt6")
+kind = 3
+distance = 498.0
+
+[resource]
+script = ExtResource("10_18eu7")
+title = "The herb mountain"
+note = "Healing herbs of the Himalaya"
+win_text = "Hanuman lifts the whole mountain"
+button_color = Color(0.24705882, 0.5254902, 0.72156864, 1)
+theme = ExtResource("11_jhdrs")
+length = 520.0
+speed = 12.6
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_0mklf")]([SubResource("Resource_s1t7s"), SubResource("Resource_2lo4s"), SubResource("Resource_t4ltp"), SubResource("Resource_fm6cs"), SubResource("Resource_haskc"), SubResource("Resource_qiofa"), SubResource("Resource_7iue5"), SubResource("Resource_o0due"), SubResource("Resource_0oe2u"), SubResource("Resource_aiert"), SubResource("Resource_dipsd"), SubResource("Resource_fhg14"), SubResource("Resource_lft73"), SubResource("Resource_v8cem"), SubResource("Resource_bi7b3"), SubResource("Resource_0a3us"), SubResource("Resource_xrabd"), SubResource("Resource_vhghh"), SubResource("Resource_ifpiw"), SubResource("Resource_3pip8"), SubResource("Resource_0b2y5"), SubResource("Resource_1fnpd"), SubResource("Resource_n8sep")])

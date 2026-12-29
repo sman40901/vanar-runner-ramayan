@@ -10,13 +10,14 @@
 [ext_resource type="Script" path="res://src/presentation/actors/strikes_view.gd" id="strikes"]
 [ext_resource type="Script" path="res://src/presentation/actors/hanuman_view.gd" id="hanuman"]
 [ext_resource type="Script" path="res://src/presentation/actors/boss_view.gd" id="boss"]
+[ext_resource type="Script" path="res://src/presentation/actors/finale_view.gd" id="finale"]
 [ext_resource type="Script" path="res://src/presentation/effects/puff_pool.gd" id="puffs"]
 [ext_resource type="Script" path="res://src/presentation/effects/run_feedback.gd" id="feedback"]
 
 [sub_resource type="Environment" id="environment"]
 resource_local_to_scene = true
 
-[node name="Run" type="Node3D" node_paths=PackedStringArray("world", "camera", "steering", "feedback", "puffs", "boss_view", "views")]
+[node name="Run" type="Node3D" node_paths=PackedStringArray("world", "camera", "steering", "feedback", "puffs", "boss_view", "finale", "views")]
 script = ExtResource("run")
 world = NodePath("World")
 camera = NodePath("Camera")
@@ -24,7 +25,8 @@ steering = NodePath("Steering")
 feedback = NodePath("Views/Feedback")
 puffs = NodePath("Views/Puffs")
 boss_view = NodePath("Views/Boss")
-views = [NodePath("Views/Army"), NodePath("Views/Enemies"), NodePath("Views/Elements"), NodePath("Views/Strikes"), NodePath("Views/Hanuman"), NodePath("Views/Boss"), NodePath("Views/Feedback"), NodePath("Views/Puffs")]
+finale = NodePath("Views/Finale")
+views = [NodePath("Views/Army"), NodePath("Views/Enemies"), NodePath("Views/Elements"), NodePath("Views/Strikes"), NodePath("Views/Hanuman"), NodePath("Views/Boss"), NodePath("Views/Finale"), NodePath("Views/Feedback"), NodePath("Views/Puffs")]
 
 [node name="World" type="Node3D" parent="." node_paths=PackedStringArray("environment", "sun")]
 script = ExtResource("world")
@@ -56,6 +58,10 @@ script = ExtResource("hanuman")
 
 [node name="Boss" type="Node3D" parent="Views"]
 script = ExtResource("boss")
+
+[node name="Finale" type="Node3D" parent="Views" node_paths=PackedStringArray("boss_view")]
+script = ExtResource("finale")
+boss_view = NodePath("../Boss")
 
 [node name="Puffs" type="Node3D" parent="Views"]
 script = ExtResource("puffs")

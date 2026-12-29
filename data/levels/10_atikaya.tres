@@ -1,0 +1,157 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/bosses/atikaya.tres" id="1_yhkfs"]
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="2_vb24g"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="3_d32rc"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_yubsl"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="5_d8rrk"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_tqs00"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_3gkp0"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_1ss0o"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="9_8lhdw"]
+[ext_resource type="Resource" path="res://data/enemies/elephant.tres" id="10_l5dsw"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="11_dy17n"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="12_ki672"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="13_rfp3w"]
+[ext_resource type="Resource" path="res://data/themes/battlefield_dusk.tres" id="14_qjf5u"]
+
+[sub_resource type="Resource" id="Resource_d1v3a"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("+12", "-6")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_l3x7c"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("x2", "+8")
+distance = 56.0
+
+[sub_resource type="Resource" id="Resource_g7vuc"]
+script = ExtResource("4_yubsl")
+kind = 1
+reach = 2.1
+swing_speed = 2.0
+distance = 78.0
+
+[sub_resource type="Resource" id="Resource_4cw1m"]
+script = ExtResource("5_d8rrk")
+x = -2.1
+count = 7
+distance = 96.0
+
+[sub_resource type="Resource" id="Resource_nlul0"]
+script = ExtResource("7_3gkp0")
+enemy = ExtResource("6_tqs00")
+x = 1.8
+count = 9
+distance = 116.0
+
+[sub_resource type="Resource" id="Resource_wlije"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("+18", "-20")
+distance = 138.0
+
+[sub_resource type="Resource" id="Resource_jwk6h"]
+script = ExtResource("7_3gkp0")
+enemy = ExtResource("8_1ss0o")
+x = -1.8
+distance = 164.0
+
+[sub_resource type="Resource" id="Resource_1jxch"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("x2", "+25")
+distance = 184.0
+
+[sub_resource type="Resource" id="Resource_68ejx"]
+script = ExtResource("4_yubsl")
+x = -1.7
+width = 2.8
+distance = 206.0
+
+[sub_resource type="Resource" id="Resource_qbfh1"]
+script = ExtResource("4_yubsl")
+kind = 3
+x = 1.7
+distance = 220.0
+
+[sub_resource type="Resource" id="Resource_73gbx"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("-25", "+22", "x2")
+distance = 240.0
+
+[sub_resource type="Resource" id="Resource_6hsqd"]
+script = ExtResource("9_8lhdw")
+text = "War elephants! Each is worth twelve."
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_rs6fy"]
+script = ExtResource("7_3gkp0")
+enemy = ExtResource("10_l5dsw")
+x = 1.6
+count = 2
+distance = 276.0
+
+[sub_resource type="Resource" id="Resource_ev8dj"]
+script = ExtResource("11_dy17n")
+x = -1.9
+distance = 294.0
+
+[sub_resource type="Resource" id="Resource_x0nuq"]
+script = ExtResource("7_3gkp0")
+enemy = ExtResource("12_ki672")
+distance = 318.0
+
+[sub_resource type="Resource" id="Resource_pwyyy"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("+30", "-35")
+distance = 340.0
+
+[sub_resource type="Resource" id="Resource_pfdlb"]
+script = ExtResource("4_yubsl")
+kind = 5
+width = 1.1
+reach = 1.6
+swing_speed = 1.7
+flyer_count = 3
+distance = 362.0
+
+[sub_resource type="Resource" id="Resource_dx21p"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("x2", "+40")
+distance = 384.0
+
+[sub_resource type="Resource" id="Resource_coylq"]
+script = ExtResource("7_3gkp0")
+enemy = ExtResource("6_tqs00")
+count = 42
+distance = 414.0
+
+[sub_resource type="Resource" id="Resource_70nb8"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("+35", "x2")
+distance = 438.0
+
+[sub_resource type="Resource" id="Resource_iddyh"]
+script = ExtResource("4_yubsl")
+kind = 1
+reach = 2.2
+swing_speed = 2.2
+distance = 460.0
+
+[sub_resource type="Resource" id="Resource_mf3gh"]
+script = ExtResource("3_d32rc")
+lanes = PackedStringArray("-20", "+30")
+distance = 482.0
+
+[resource]
+script = ExtResource("13_rfp3w")
+title = "Atikaya"
+note = "The giant in golden armour"
+win_text = "Lakshman's arrow fells Atikaya"
+button_color = Color(0.65882355, 0.39215687, 0.10980392, 1)
+theme = ExtResource("14_qjf5u")
+length = 515.0
+speed = 12.5
+two_star_count = 90
+three_star_count = 185
+boss = ExtResource("1_yhkfs")
+items = Array[ExtResource("2_vb24g")]([SubResource("Resource_d1v3a"), SubResource("Resource_l3x7c"), SubResource("Resource_g7vuc"), SubResource("Resource_4cw1m"), SubResource("Resource_nlul0"), SubResource("Resource_wlije"), SubResource("Resource_jwk6h"), SubResource("Resource_1jxch"), SubResource("Resource_68ejx"), SubResource("Resource_qbfh1"), SubResource("Resource_73gbx"), SubResource("Resource_6hsqd"), SubResource("Resource_rs6fy"), SubResource("Resource_ev8dj"), SubResource("Resource_x0nuq"), SubResource("Resource_pwyyy"), SubResource("Resource_pfdlb"), SubResource("Resource_dx21p"), SubResource("Resource_coylq"), SubResource("Resource_70nb8"), SubResource("Resource_iddyh"), SubResource("Resource_mf3gh")])

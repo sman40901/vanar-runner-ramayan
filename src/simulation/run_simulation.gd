@@ -145,7 +145,7 @@ func _check_end(dt: float) -> void:
 		if not boss and distance >= level.length - BossFight.STOP_BEFORE_END:
 			distance = level.length - BossFight.STOP_BEFORE_END
 			boss = BossFight.new(level.boss)
-			tip_requested.emit("Stay out of the red until Ram arrives!", 2.4)
+			tip_requested.emit(level.boss.warning, 2.4)
 		if boss:
 			boss.step(dt, self)
 	elif distance >= level.length - RunRules.FINISH_MARGIN:

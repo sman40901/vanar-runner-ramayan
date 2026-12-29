@@ -7,7 +7,9 @@ signal level_chosen(index: int)
 const LEVEL_BUTTON := preload("res://scenes/ui/level_button.tscn")
 const QUALITY_NAMES := ["Graphics: low", "Graphics: balanced", "Graphics: high"]
 const WIDE := 1.0   # width / height from which the levels get more columns
+const LIST_SHARE := 0.5   # of the screen height; the rest shows Hanuman
 
+@onready var _scroll: ScrollContainer = %Scroll
 @onready var _levels: GridContainer = %Levels
 @onready var _sound: Button = %Sound
 @onready var _music: Button = %Music
@@ -42,3 +44,4 @@ func _show_settings() -> void:
 
 func _fit_columns() -> void:
 	_levels.columns = 5 if size.x / size.y > WIDE else 2
+	_scroll.custom_minimum_size.y = roundf(size.y * LIST_SHARE)

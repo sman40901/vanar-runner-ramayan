@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_vf7os"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_081c8"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_w0a10"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_cdyu2"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="5_sawwe"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_75viy"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="7_tiu74"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_jhpq6"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_vrdlf"]
+[ext_resource type="Resource" path="res://data/enemies/boar.tres" id="10_o1pxv"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="11_k3at4"]
+[ext_resource type="Resource" path="res://data/themes/nikumbhila_grove.tres" id="12_8ecx8"]
+
+[sub_resource type="Resource" id="Resource_mep3v"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("+12", "-5")
+swaps_sides = true
+distance = 36.0
+
+[sub_resource type="Resource" id="Resource_hwdn7"]
+script = ExtResource("3_w0a10")
+x = 2.1
+count = 7
+distance = 58.0
+
+[sub_resource type="Resource" id="Resource_ockke"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("x2", "+10")
+distance = 78.0
+
+[sub_resource type="Resource" id="Resource_3g71d"]
+script = ExtResource("4_cdyu2")
+kind = 5
+width = 1.1
+reach = 1.5
+swing_speed = 1.6
+flyer_count = 2
+distance = 98.0
+
+[sub_resource type="Resource" id="Resource_y2drl"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("-15", "+20")
+swaps_sides = true
+distance = 120.0
+
+[sub_resource type="Resource" id="Resource_dlkh8"]
+script = ExtResource("6_75viy")
+enemy = ExtResource("5_sawwe")
+x = -1.8
+count = 8
+distance = 146.0
+
+[sub_resource type="Resource" id="Resource_tecup"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("x2", "-18", "+16")
+distance = 168.0
+
+[sub_resource type="Resource" id="Resource_82a3l"]
+script = ExtResource("4_cdyu2")
+kind = 2
+x = 1.8
+width = 3.0
+distance = 190.0
+
+[sub_resource type="Resource" id="Resource_1pfwe"]
+script = ExtResource("4_cdyu2")
+kind = 2
+x = -1.8
+width = 3.0
+fire_offset = 0.5
+distance = 202.0
+
+[sub_resource type="Resource" id="Resource_dp0c5"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("+28", "-28")
+swaps_sides = true
+distance = 224.0
+
+[sub_resource type="Resource" id="Resource_vn3gp"]
+script = ExtResource("6_75viy")
+enemy = ExtResource("7_tiu74")
+x = 1.9
+count = 7
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_sf0ox"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("+25", "x2")
+distance = 272.0
+
+[sub_resource type="Resource" id="Resource_r54pl"]
+script = ExtResource("6_75viy")
+enemy = ExtResource("8_jhpq6")
+distance = 300.0
+
+[sub_resource type="Resource" id="Resource_oa2mr"]
+script = ExtResource("9_vrdlf")
+x = -1.9
+distance = 318.0
+
+[sub_resource type="Resource" id="Resource_ftqol"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("x2", "-35")
+swaps_sides = true
+distance = 338.0
+
+[sub_resource type="Resource" id="Resource_kyagd"]
+script = ExtResource("4_cdyu2")
+kind = 1
+reach = 2.2
+swing_speed = 2.2
+distance = 360.0
+
+[sub_resource type="Resource" id="Resource_nvc40"]
+script = ExtResource("6_75viy")
+enemy = ExtResource("10_o1pxv")
+x = 1.8
+distance = 386.0
+
+[sub_resource type="Resource" id="Resource_g8rxx"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("-35", "+38")
+swaps_sides = true
+distance = 408.0
+
+[sub_resource type="Resource" id="Resource_rq76s"]
+script = ExtResource("6_75viy")
+enemy = ExtResource("5_sawwe")
+count = 36
+distance = 436.0
+
+[sub_resource type="Resource" id="Resource_slu56"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("+40", "x2")
+distance = 460.0
+
+[sub_resource type="Resource" id="Resource_2ugt3"]
+script = ExtResource("4_cdyu2")
+kind = 5
+width = 1.1
+reach = 1.6
+swing_speed = 1.9
+flyer_count = 4
+distance = 482.0
+
+[sub_resource type="Resource" id="Resource_bu76i"]
+script = ExtResource("2_081c8")
+lanes = PackedStringArray("+20", "-25")
+distance = 504.0
+
+[resource]
+script = ExtResource("11_k3at4")
+title = "Nikumbhila grove"
+note = "Break the secret ritual"
+win_text = "Indrajit's ritual is broken"
+button_color = Color(0.29411766, 0.22745098, 0.5254902, 1)
+theme = ExtResource("12_8ecx8")
+length = 530.0
+speed = 12.8
+two_star_count = 80
+three_star_count = 165
+items = Array[ExtResource("1_vf7os")]([SubResource("Resource_mep3v"), SubResource("Resource_hwdn7"), SubResource("Resource_ockke"), SubResource("Resource_3g71d"), SubResource("Resource_y2drl"), SubResource("Resource_dlkh8"), SubResource("Resource_tecup"), SubResource("Resource_82a3l"), SubResource("Resource_1pfwe"), SubResource("Resource_dp0c5"), SubResource("Resource_vn3gp"), SubResource("Resource_sf0ox"), SubResource("Resource_r54pl"), SubResource("Resource_oa2mr"), SubResource("Resource_ftqol"), SubResource("Resource_kyagd"), SubResource("Resource_nvc40"), SubResource("Resource_g8rxx"), SubResource("Resource_rq76s"), SubResource("Resource_slu56"), SubResource("Resource_2ugt3"), SubResource("Resource_bu76i")])

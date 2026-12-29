@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/naga.glb" id="1_7mw6r"]
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="2_xq7lc"]
+
+[resource]
+script = ExtResource("2_xq7lc")
+display_name = "Guards of Patala"
+model = ExtResource("1_7mw6r")
+strength = 2
+size = 1.12
+spacing = 0.5

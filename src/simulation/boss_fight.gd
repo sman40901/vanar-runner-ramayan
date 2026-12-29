@@ -5,7 +5,6 @@ extends RefCounted
 const STOP_BEFORE_END := 2.0
 const SINGLE_WARNING := 1.05
 const DOUBLE_WARNING := 1.15
-const REST := 1.5
 
 var data: BossData
 var health := 1.0
@@ -25,8 +24,13 @@ func is_striking() -> bool:
 	return not danger_xs.is_empty()
 
 
+## True while a hiding boss can't be seen.
+func is_hidden() -> bool:
+	return data.hides and not is_striking() and _blows > 0 and _until_blow < data.rest - 0.35
+
+
 func step(dt: float, run: RunSimulation) -> void:
-	health -= dt * (0.02 + run.army.size() / 95.0 / 13.0)
+	health -= dt * (0.02 + run.army.size() / 95.0 / 13.0) / data.toughness
 	_until_blow -= dt
 	if not is_striking() and _until_blow <= 0.0:
 		_aim(run.leader_x)
@@ -63,6 +67,6 @@ func _land(run: RunSimulation) -> void:
 				hits -= 1
 				break
 	danger_xs = []
-	_until_blow = REST
+	_until_blow = data.rest
 	if run.army.size() == 0:
 		run.fail("%s broke through" % data.display_name, "Move out of the red area before his fist lands.")

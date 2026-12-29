@@ -38,6 +38,22 @@ func build() -> void:
 		ThemeData.Place.LANKA:
 			_float("ff8a30", 0.08, 110, Vector3(0.7, 1.1, 0.3), 3.0)
 			_birds(8, Color("2a0c18"), 0.9)
+		ThemeData.Place.SNOW:
+			_float("ffffff", 0.085, 260, Vector3(0.9, -1.7, 0.2), 1.0)
+			_birds(5, Color("39424e"), 1.2)
+		ThemeData.Place.GROVE when theme.is_storm:
+			_rain()
+			_float("8fe8ff", 0.07, 50, Vector3(0.4, 0.5, 0), 2.4)
+		ThemeData.Place.GROVE:
+			_float("d8ff86", 0.09, 70, Vector3(0.3, 0.15, 0), 2.4)
+			_float("ff9a40", 0.06, 40, Vector3(0.4, 0.9, 0), 2.6)
+		ThemeData.Place.BATTLEFIELD when theme.is_storm:
+			_rain()
+		ThemeData.Place.BATTLEFIELD:
+			_float("ffb070", 0.06, 60, Vector3(1.2, 0.5, 0), 1.6)
+			_birds(12, Color("241a1c"), 1.2)
+		ThemeData.Place.PATALA:
+			_float("ff7a20", 0.09, 130, Vector3(0.3, 1.4, 0), 3.2)
 
 
 func _float(color: String, size: float, count: int, drift: Vector3, energy: float) -> void:

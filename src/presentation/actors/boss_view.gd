@@ -1,4 +1,4 @@
-## The boss, his swinging arms, the red areas he is about to hit, the stones thrown at him and Ram's arrow.
+## The boss, his swinging arms, the red areas he is about to hit and the stones thrown at him.
 class_name BossView
 extends RunView
 
@@ -7,7 +7,6 @@ const SHOULDER := Vector3(1.2, 6.02, 0)
 const BEHIND_FINISH := 13.0
 const ARM_UP := -2.8
 const ARM_DOWN := -1.0
-const ARROW_LANDS_AFTER := 0.45
 const MAX_STONES := 60
 
 class Stone:
@@ -15,15 +14,14 @@ class Stone:
 	var height := 0.0
 	var time := 0.0
 
-signal arrow_landed(at: Vector3)
+signal appeared_or_vanished(at: Vector3)
 
 var _body: Node3D
 var _arms := {}   # side (-1 or 1) -> Node3D
 var _zones: Array[MeshInstance3D] = []
 var _stones: Array[Stone] = []
 var _stone_meshes: MultiMeshInstance3D
-var _arrow: MeshInstance3D
-var _arrow_done := false
+var _fall_time := -1.0   # seconds since he was struck down, or -1
 
 
 func bind(simulation: RunSimulation) -> void:
@@ -56,9 +54,6 @@ func bind(simulation: RunSimulation) -> void:
 	_stone_meshes.multimesh.instance_count = MAX_STONES
 	_stone_meshes.custom_aabb = CrowdRenderer.EVERYWHERE
 	add_child(_stone_meshes)
-	_arrow = Shapes.model("props/holy_arrow", false)
-	_arrow.visible = false
-	add_child(_arrow)
 
 
 ## Firelight from the front, so his face can be read against the dark city.
@@ -66,7 +61,7 @@ func _light_up() -> void:
 	var light := OmniLight3D.new()
 	light.position = Vector3(-2.5, 6.5, 7.5)
 	light.light_color = Color("ffc890")
-	light.light_energy = 7.0
+	light.light_energy = 10.0
 	light.omni_range = 17.0
 	light.shadow_enabled = false
 	_body.add_child(light)
@@ -75,15 +70,29 @@ func _light_up() -> void:
 func refresh(dt: float) -> void:
 	if not run.level.boss:
 		return
-	_body.visible = run.distance > run.level.length - 150.0
-	if not _body.visible:
+	var was_visible := _body.visible
+	var near := run.distance > run.level.length - 150.0
+	_body.visible = near and not (run.boss and run.phase == RunSimulation.Phase.RUNNING and run.boss.is_hidden())
+	if run.boss and was_visible != _body.visible:
+		appeared_or_vanished.emit(_body.position + Vector3(0, 4, 2))
+	if not near:
 		return
 	_body.position.y = absf(sin(run.time * 2.0)) * 0.12
 	_show_danger()
 	_swing_arms(dt)
 	_throw_stones(dt)
-	if run.phase == RunSimulation.Phase.WON:
-		_show_victory()
+	if _fall_time >= 0.0:
+		_fall_time += dt
+		_body.rotation.x = -minf(1.5, _fall_time * _fall_time * 2.0)
+
+
+## Where the final arrow has to land.
+func heart() -> Vector3:
+	return Vector3(0, 5.2, -run.level.length - BEHIND_FINISH + 0.9)
+
+
+func fall() -> void:
+	_fall_time = 0.0
 
 
 func _show_danger() -> void:
@@ -129,18 +138,3 @@ func _throw_stones(dt: float) -> void:
 		at.y += sin(stone.time * PI) * 1.8
 		_stone_meshes.multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.RIGHT, stone.time * 9.0).scaled(Vector3.ONE * 0.24), at))
 
-
-## Ram is only shown through his arrow. It ends the fight.
-func _show_victory() -> void:
-	var t := run.time_since_end
-	if t < ARROW_LANDS_AFTER:
-		var left := ARROW_LANDS_AFTER - t
-		_arrow.visible = true
-		_arrow.position = Vector3(0, 6.0 + left * 26.0, _body.position.z + left * 60.0)
-		_arrow.rotation.x = -1.95
-	elif not _arrow_done:
-		_arrow_done = true
-		_arrow.visible = false
-		arrow_landed.emit(Vector3(0, 4, _body.position.z + 2.0))
-	var falling := maxf(0.0, t - 0.5)
-	_body.rotation.x = -minf(1.5, falling * falling * 2.0)

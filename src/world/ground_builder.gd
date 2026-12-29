@@ -12,6 +12,7 @@ const KERB_STEP := 1.56
 const COVER := {
 	ThemeData.Place.FOREST: "grass", ThemeData.Place.HILLS: "grass", ThemeData.Place.CAVE: "rock",
 	ThemeData.Place.SHORE: "sand", ThemeData.Place.SETU: "sand", ThemeData.Place.LANKA: "soil",
+	ThemeData.Place.SNOW: "sand", ThemeData.Place.GROVE: "grass", ThemeData.Place.BATTLEFIELD: "soil", ThemeData.Place.PATALA: "rock",
 }
 const PAVING := {ThemeData.Paving.EARTH: "soil", ThemeData.Paving.STONE: "paving", ThemeData.Paving.SAND: "sand"}
 
@@ -39,6 +40,8 @@ static func land_material(theme: ThemeData) -> ShaderMaterial:
 	if theme.place == ThemeData.Place.SHORE:
 		material.set_shader_parameter(&"wet_below", TerrainField.SEA_LEVEL + 0.6)
 		material.set_shader_parameter(&"soil_amount", 0.1)
+	if theme.place == ThemeData.Place.SNOW:
+		material.set_shader_parameter(&"soil_amount", 0.12)
 	return material
 
 
@@ -79,7 +82,23 @@ func _land_block(from: float) -> ArrayMesh:
 
 
 func _build_sea() -> void:
+	var material := _sea_material()
+	var from := 40.0
+	while from > -_context.end - 160.0:
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(300, BLOCK)
+		plane.subdivide_width = 74
+		plane.subdivide_depth = 13
+		var node := Shapes.instance(plane, material, false)
+		node.position = Vector3(0, _context.terrain.water_height(), from - BLOCK / 2.0)
+		add_child(node)
+		from -= BLOCK
+
+
+func _sea_material() -> ShaderMaterial:
 	var theme := _context.theme
+	if theme.place == ThemeData.Place.PATALA:
+		return ModelLibrary.material("lava")
 	var material: ShaderMaterial = ModelLibrary.material("water").duplicate()
 	if theme.is_storm:
 		material.set_shader_parameter(&"deep_color", Color("12303c"))
@@ -93,16 +112,7 @@ func _build_sea() -> void:
 		material.set_shader_parameter(&"swell", 0.1)
 	else:
 		material.set_shader_parameter(&"bridge_half_width", RunRules.ROAD_HALF_WIDTH + 0.7)
-	var from := 40.0
-	while from > -_context.end - 160.0:
-		var plane := PlaneMesh.new()
-		plane.size = Vector2(300, BLOCK)
-		plane.subdivide_width = 74
-		plane.subdivide_depth = 13
-		var node := Shapes.instance(plane, material, false)
-		node.position = Vector3(0, _context.terrain.water_height(), from - BLOCK / 2.0)
-		add_child(node)
-		from -= BLOCK
+	return material
 
 
 func _build_road(scatter: Scatter) -> void:
@@ -138,7 +148,7 @@ func _add_road_piece(from: float, to: float, top: Material, base: Material) -> v
 func _add_kerbs(scatter: Scatter, theme: ThemeData) -> void:
 	var material: ShaderMaterial = ModelLibrary.material("kerb").duplicate()
 	material.set_shader_parameter(&"tint", Color("ffffff").lerp(theme.kerb_color * 1.4, 0.45) * 0.85)
-	material.set_shader_parameter(&"moss", 0.5 if theme.place == ThemeData.Place.FOREST else 0.1)
+	material.set_shader_parameter(&"moss", 0.5 if theme.place in [ThemeData.Place.FOREST, ThemeData.Place.GROVE] else 0.1)
 	var places: Array[Transform3D] = []
 	var at := -22.0
 	while at < _context.end + 20.0:

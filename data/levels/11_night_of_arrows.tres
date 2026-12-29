@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="1_olpwm"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="2_h1f1s"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="3_gnxj7"]
+[ext_resource type="Script" path="res://src/data/items/tip_item.gd" id="4_yecoj"]
+[ext_resource type="Script" path="res://src/data/items/storm_item.gd" id="5_fiykb"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_idyyi"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_wpwh6"]
+[ext_resource type="Resource" path="res://data/enemies/archer.tres" id="8_ldkrl"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="9_og6mx"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="10_u220q"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="11_i3j1p"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="12_b85rm"]
+[ext_resource type="Resource" path="res://data/themes/night_of_arrows.tres" id="13_autr5"]
+
+[sub_resource type="Resource" id="Resource_3ne52"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("+8", "+12")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_vp0ah"]
+script = ExtResource("3_gnxj7")
+x = 2.0
+count = 6
+distance = 54.0
+
+[sub_resource type="Resource" id="Resource_248kh"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("-10", "x2")
+distance = 72.0
+
+[sub_resource type="Resource" id="Resource_nn8og"]
+script = ExtResource("4_yecoj")
+text = "Arrows from an empty sky. Keep moving!"
+distance = 86.0
+
+[sub_resource type="Resource" id="Resource_vlnh3"]
+script = ExtResource("5_fiykb")
+length = 38.0
+rains_arrows = true
+distance = 96.0
+
+[sub_resource type="Resource" id="Resource_ob45a"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("+20", "-15")
+distance = 146.0
+
+[sub_resource type="Resource" id="Resource_7n3v0"]
+script = ExtResource("7_wpwh6")
+enemy = ExtResource("6_idyyi")
+x = -1.8
+count = 10
+distance = 170.0
+
+[sub_resource type="Resource" id="Resource_htm61"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("x2", "+20")
+distance = 192.0
+
+[sub_resource type="Resource" id="Resource_63bmt"]
+script = ExtResource("5_fiykb")
+length = 42.0
+rains_arrows = true
+distance = 206.0
+
+[sub_resource type="Resource" id="Resource_annn5"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("+25", "-30", "+12")
+distance = 258.0
+
+[sub_resource type="Resource" id="Resource_81l76"]
+script = ExtResource("7_wpwh6")
+enemy = ExtResource("8_ldkrl")
+x = 1.9
+count = 6
+distance = 284.0
+
+[sub_resource type="Resource" id="Resource_lmqln"]
+script = ExtResource("9_og6mx")
+kind = 2
+x = -1.8
+width = 3.0
+distance = 300.0
+
+[sub_resource type="Resource" id="Resource_cjhci"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("x2", "-25")
+distance = 320.0
+
+[sub_resource type="Resource" id="Resource_t22tc"]
+script = ExtResource("10_u220q")
+x = 1.8
+distance = 336.0
+
+[sub_resource type="Resource" id="Resource_rjmbq"]
+script = ExtResource("7_wpwh6")
+enemy = ExtResource("11_i3j1p")
+distance = 360.0
+
+[sub_resource type="Resource" id="Resource_vldkn"]
+script = ExtResource("5_fiykb")
+length = 40.0
+rains_arrows = true
+distance = 374.0
+
+[sub_resource type="Resource" id="Resource_uqwk4"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("+40", "x2")
+distance = 424.0
+
+[sub_resource type="Resource" id="Resource_td4k6"]
+script = ExtResource("7_wpwh6")
+enemy = ExtResource("6_idyyi")
+count = 38
+distance = 450.0
+
+[sub_resource type="Resource" id="Resource_qchmj"]
+script = ExtResource("2_h1f1s")
+lanes = PackedStringArray("-30", "+30")
+distance = 474.0
+
+[sub_resource type="Resource" id="Resource_6reps"]
+script = ExtResource("9_og6mx")
+kind = 5
+width = 1.1
+reach = 1.6
+swing_speed = 1.8
+flyer_count = 3
+distance = 496.0
+
+[resource]
+script = ExtResource("12_b85rm")
+title = "Night of arrows"
+note = "Indrajit attacks unseen"
+win_text = "The army stands through the night"
+button_color = Color(0.15294118, 0.2509804, 0.49411765, 1)
+theme = ExtResource("13_autr5")
+length = 520.0
+speed = 12.6
+two_star_count = 80
+three_star_count = 170
+items = Array[ExtResource("1_olpwm")]([SubResource("Resource_3ne52"), SubResource("Resource_vp0ah"), SubResource("Resource_248kh"), SubResource("Resource_nn8og"), SubResource("Resource_vlnh3"), SubResource("Resource_ob45a"), SubResource("Resource_7n3v0"), SubResource("Resource_htm61"), SubResource("Resource_63bmt"), SubResource("Resource_annn5"), SubResource("Resource_81l76"), SubResource("Resource_lmqln"), SubResource("Resource_cjhci"), SubResource("Resource_t22tc"), SubResource("Resource_rjmbq"), SubResource("Resource_vldkn"), SubResource("Resource_uqwk4"), SubResource("Resource_td4k6"), SubResource("Resource_qchmj"), SubResource("Resource_6reps")])

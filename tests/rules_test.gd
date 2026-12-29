@@ -54,7 +54,8 @@ func _test_army() -> void:
 
 func _test_levels() -> void:
 	var catalog: LevelCatalog = load("res://data/level_catalog.tres")
-	_expect(catalog.levels.size() == 10, "there are ten levels")
+	_expect(catalog.levels.size() == 20, "there are twenty levels")
+	_expect(catalog.levels[-1].title == "Ravan", "Ravan is the last level")
 	for level in catalog.levels:
 		var run := BotPlayer.play(level, "careful", 11)
 		_expect(run.phase == RunSimulation.Phase.WON, "careful play wins %s with %d vanaras" % [level.title, run.army.size()])

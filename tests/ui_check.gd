@@ -24,10 +24,14 @@ func _ready() -> void:
 func _check_menu(main: Node) -> void:
 	var menu: MainMenu = main.get_node("%MainMenu")
 	var buttons := menu.get_node("%Levels").get_children()
-	_expect(menu.visible and buttons.size() == 10, "the menu lists 10 levels")
+	_expect(menu.visible and buttons.size() == 20, "the menu lists 20 levels")
 	var screen := menu.get_viewport_rect()
-	_expect(buttons.all(func(button: Control) -> bool: return screen.encloses(button.get_global_rect())), "every level button is on screen")
+	_expect(screen.encloses(buttons[0].get_global_rect()), "the first level is on screen")
 	await _picture("menu")
+	menu.get_node("%Scroll").ensure_control_visible(buttons[-1])
+	await _frames(2)
+	_expect(screen.encloses(buttons[-1].get_global_rect()), "the last level can be scrolled to")
+	await _picture("menu_end")
 	var before := Settings.quality
 	menu.get_node("%Quality").pressed.emit()
 	_expect(Settings.quality != before, "the graphics button changes the quality")
@@ -66,7 +70,7 @@ func _check_results(main: Node) -> void:
 	main._run_scene.run.win()
 	await get_tree().create_timer(2.2).timeout
 	_expect(panel.visible and panel.get_node("%Next").visible, "a win offers the next level")
-	_expect(SaveGame.best_army(4) >= 100, "the best army is saved")
+	_expect(SaveGame.best_army(main.catalog.levels[4]) >= 100, "the best army is saved")
 	await _picture("win")
 	panel.get_node("%Next").pressed.emit()
 	await _frames(2)

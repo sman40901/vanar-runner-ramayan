@@ -50,7 +50,7 @@ func refresh(dt: float) -> void:
 
 
 func _arrow_at(strike: Strike, index: int) -> Transform3D:
-	var from := Vector3(strike.x, 1.4, -strike.archers.distance)
+	var from := Vector3(strike.x + 2.5 + index * 0.5, 15.0, -run.distance - 14.0) if strike.from_sky else Vector3(strike.x, 1.4, -strike.archers.distance)
 	var to := Vector3(strike.x + (index - 2.5) * 0.26, 0.0, -run.distance - 0.2 + (index % 2) * 0.45)
 	var u := clampf(strike.progress() * 1.15 - index * 0.025, 0.0, 1.0)
 	var at := from.lerp(to, u) + Vector3(0, sin(u * PI) * 2.7, 0)

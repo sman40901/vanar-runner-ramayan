@@ -41,6 +41,10 @@ func _create_scenery(place: ThemeData.Place, scatter: Scatter) -> Scenery:
 		ThemeData.Place.SHORE: return ShoreScenery.new(context, scatter)
 		ThemeData.Place.SETU: return SetuScenery.new(context, scatter)
 		ThemeData.Place.LANKA: return LankaScenery.new(context, scatter)
+		ThemeData.Place.SNOW: return SnowScenery.new(context, scatter)
+		ThemeData.Place.GROVE: return GroveScenery.new(context, scatter)
+		ThemeData.Place.BATTLEFIELD: return BattlefieldScenery.new(context, scatter)
+		ThemeData.Place.PATALA: return PatalaScenery.new(context, scatter)
 	return ForestScenery.new(context, scatter)
 
 
@@ -59,8 +63,8 @@ func follow(distance: float) -> void:
 
 ## Forest temples are overgrown; the sea and Lanka's walls are clean.
 func _set_moss(theme: ThemeData) -> void:
-	var growth: float = {ThemeData.Place.FOREST: 0.85, ThemeData.Place.HILLS: 0.45, ThemeData.Place.CAVE: 0.25}.get(theme.place, 0.0)
+	var growth: float = {ThemeData.Place.FOREST: 0.85, ThemeData.Place.HILLS: 0.45, ThemeData.Place.CAVE: 0.25, ThemeData.Place.GROVE: 0.7}.get(theme.place, 0.0)
 	for material_name: String in ["prop", "rock", "bark"]:
 		ModelLibrary.material(material_name).set_shader_parameter(&"moss", growth)
-	ModelLibrary.material("rock").set_shader_parameter(&"tint", {ThemeData.Place.CAVE: Color("7d9aa6"), ThemeData.Place.LANKA: Color("a0686a"), ThemeData.Place.SHORE: Color("ffe2b8")}.get(theme.place, Color.WHITE))
+	ModelLibrary.material("rock").set_shader_parameter(&"tint", {ThemeData.Place.CAVE: Color("7d9aa6"), ThemeData.Place.LANKA: Color("a0686a"), ThemeData.Place.SHORE: Color("ffe2b8"), ThemeData.Place.SNOW: Color("d4e2f2"), ThemeData.Place.BATTLEFIELD: Color("b89a86"), ThemeData.Place.PATALA: Color("6a4a50")}.get(theme.place, Color.WHITE))
 	ModelLibrary.material("prop").set_shader_parameter(&"glow_energy", 1.3 if theme.place == ThemeData.Place.CAVE else 2.2)

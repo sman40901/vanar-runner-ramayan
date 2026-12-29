@@ -16,7 +16,7 @@ function splitFur(s){const fur=[],body=[];for(let i=0;i<s.I.length;i+=3){const t
   const {MeshoptSimplifier:MS}=await import('meshoptimizer/meshopt_simplifier.module.js').catch(()=>import('./node_modules/meshoptimizer/meshopt_simplifier.module.js'));await MS.ready;MS.useExperimentalFeatures=true;let total=0;
   const save=(dir,name,surfaces)=>{fs.mkdirSync(path.join(out,dir),{recursive:true});writeGlb(path.join(out,dir,name+'.glb'),name,surfaces);const t=surfaces.reduce((a,s)=>a+s.I.length/3,0);total+=t;console.log(dir+'/'+name,t)};
   const want=n=>!only.length||only.includes(n);
-  for(const [name,make] of Object.entries(require('./characters')))if(want(name)){const m=make(),body=simplify(MS,S.sculpt(m.p,m.step,m.soft||.04,m),m.tri),hard=S.parts(m.h);const s=surface(S.join(body,hard),'character');save('characters',name,FURRY.has(name)?splitFur(s):[s])}
+  for(const [name,make] of Object.entries({...require('./characters').models,...require('./champions')}))if(want(name)){const m=make(),body=simplify(MS,S.sculpt(m.p,m.step,m.soft||.04,m),m.tri),hard=S.parts(m.h);const s=surface(S.join(body,hard),'character');save('characters',name,FURRY.has(name)?splitFur(s):[s])}
   for(const [name,make] of Object.entries(require('./nature')))if(want(name)){const parts=make(),list=[];for(const [mat,m] of Object.entries(parts))list.push(m.p?surface(simplify(MS,S.sculpt(m.p,m.step,m.soft||.04,m),m.tri),mat):{...m,material:mat});save('nature',name,list)}
   for(const [name,make] of Object.entries(require('./props')))if(want(name))save('props',name,Object.entries(make()).map(([mat,s])=>({...s,material:mat})));
   console.log('triangles in total',total);

@@ -2,12 +2,14 @@
 class_name ThemeData
 extends Resource
 
-enum Place { FOREST, HILLS, CAVE, SHORE, SETU, LANKA }
+enum Place { FOREST, HILLS, CAVE, SHORE, SETU, LANKA, SNOW, GROVE, BATTLEFIELD, PATALA }
 enum Paving { EARTH, STONE, SAND }
 
 @export var place := Place.FOREST
 @export var is_night := false
 @export var is_storm := false
+## The city stands in flames.
+@export var is_burning := false
 @export var music: AudioStream
 
 @export_group("Sky")

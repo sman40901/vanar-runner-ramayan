@@ -6,6 +6,7 @@ const DUST := Color(0.8, 0.66, 0.46, 0.5)
 const GOLD := Color(1.0, 0.8, 0.3, 0.95)
 const DARK := Color(0.45, 0.3, 0.4, 0.8)
 const SPRAY := Color(0.9, 0.98, 1.0, 0.85)
+const SHADOW := Color(0.25, 0.3, 0.5, 0.75)
 const SPARK := Color(1.0, 0.6, 0.25, 0.95)
 
 ## sound, its volume in dB, number of puffs, their colour, size, spread, camera shake
@@ -53,7 +54,22 @@ func refresh(dt: float) -> void:
 		Sound.play(&"tap", -26.0 + minf(9.0, run.army.size() * 0.06), 0.25)
 
 
-func on_arrow_landed(at: Vector3) -> void:
+func on_hero_appeared(at: Vector3) -> void:
+	Sound.play(&"conch")
+	puffs.burst(at, 50, GOLD, 0.7, 1.3)
+
+
+func on_arrow_fired(at: Vector3) -> void:
+	Sound.play(&"bow", 0.0)
+	puffs.burst(at, 14, GOLD, 0.5, 0.4)
+
+
+func on_boss_vanished(at: Vector3) -> void:
+	Sound.play(&"lotus", -8.0, 0.1)
+	puffs.burst(at, 26, SHADOW, 2.4, 1.8)
+
+
+func on_boss_struck(at: Vector3) -> void:
 	Sound.play(&"slam")
 	puffs.burst(at, 60, GOLD, 1.6, 1.6)
 	camera.shake(0.5)

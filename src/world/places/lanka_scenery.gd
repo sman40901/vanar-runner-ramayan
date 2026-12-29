@@ -12,6 +12,8 @@ func build() -> void:
 		temples.append(scatter.facing_road(context.rng.randf_range(15.0, 20.0) * (1 if i % 2 else -1), -(i + 0.5) / 14.0 * context.end, 1.2, 0.3))
 	scatter.add_model("props/temple_red", temples)
 	scatter.add_model("props/tower", scatter.band(60, 8.0, 28.0, 0.8, 1.7, 0.2))
+	if context.theme.is_burning:
+		_burn()
 	scatter.add_model("nature/rock", scatter.band(50, 4.9, 7.0, 0.3, 0.8, 0.1))
 
 
@@ -42,3 +44,18 @@ func _fires_and_banners() -> void:
 	scatter.add_model("props/brazier", braziers)
 	scatter.add_model("props/banner", banners)
 	add_child(Flames.new(flames))
+
+
+## Fire on the roofs and behind the walls, with smoke above it.
+func _burn() -> void:
+	var fires: Array[Vector3] = []
+	var smoke := []
+	var at := 6.0
+	while at < context.end:
+		for side in [-1.0, 1.0]:
+			fires.append(Vector3(side * context.rng.randf_range(6.6, 8.2), TerrainField.ROAD_LEVEL + 0.3, -at + context.rng.randf_range(-3.0, 3.0)))
+			fires.append(Vector3(side * context.rng.randf_range(9.0, 13.0), context.rng.randf_range(2.2, 4.0), -at + context.rng.randf_range(-3.0, 3.0)))
+		smoke.append(Vector3((1 if smoke.size() % 2 else -1) * context.rng.randf_range(11.0, 17.0), context.rng.randf_range(6.0, 9.0), -at))
+		at += 9.0
+	add_child(Flames.new(fires, Vector2(2.6, 4.2)))
+	mist(smoke, Vector2(15, 8), 0.5, Color("3a2024"))

@@ -8,7 +8,7 @@ func _init() -> void:
 	var skill: String = args[0] if args.size() > 0 else "average"
 	var runs := args[1].to_int() if args.size() > 1 else 30
 	var first := args[2].to_int() if args.size() > 2 else 1
-	var last := args[3].to_int() if args.size() > 3 else 10
+	var last := args[3].to_int() if args.size() > 3 else 20
 	var catalog: LevelCatalog = load("res://data/level_catalog.tres")
 	for index in range(first - 1, last):
 		_report(catalog.levels[index], index + 1, skill, runs)

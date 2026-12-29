@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/bosses/makaraksha.tres" id="1_27evu"]
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="2_84mg0"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="3_wtq14"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="4_vka00"]
+[ext_resource type="Script" path="res://src/data/items/storm_item.gd" id="5_lki6m"]
+[ext_resource type="Resource" path="res://data/enemies/soldier.tres" id="6_f62oy"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="7_1pmya"]
+[ext_resource type="Resource" path="res://data/enemies/elephant.tres" id="8_twk3y"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_r0bdd"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="10_bll7f"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="11_n284a"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="12_sat7i"]
+[ext_resource type="Resource" path="res://data/themes/battlefield_storm.tres" id="13_kimg2"]
+
+[sub_resource type="Resource" id="Resource_edrvx"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("+10", "x2")
+distance = 34.0
+
+[sub_resource type="Resource" id="Resource_g2jc1"]
+script = ExtResource("4_vka00")
+x = 1.9
+distance = 56.0
+
+[sub_resource type="Resource" id="Resource_ur2at"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("-8", "+12")
+distance = 76.0
+
+[sub_resource type="Resource" id="Resource_c23dt"]
+script = ExtResource("5_lki6m")
+distance = 90.0
+
+[sub_resource type="Resource" id="Resource_u2kgx"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("x2", "+14")
+distance = 132.0
+
+[sub_resource type="Resource" id="Resource_37dmy"]
+script = ExtResource("7_1pmya")
+enemy = ExtResource("6_f62oy")
+x = -1.8
+count = 6
+distance = 158.0
+
+[sub_resource type="Resource" id="Resource_3hivc"]
+script = ExtResource("4_vka00")
+x = 2.1
+count = 10
+distance = 176.0
+
+[sub_resource type="Resource" id="Resource_d8vnw"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("+22", "-25")
+distance = 196.0
+
+[sub_resource type="Resource" id="Resource_1soe7"]
+script = ExtResource("7_1pmya")
+enemy = ExtResource("6_f62oy")
+x = 1.6
+count = 11
+distance = 222.0
+
+[sub_resource type="Resource" id="Resource_kok36"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("+20", "x2")
+distance = 244.0
+
+[sub_resource type="Resource" id="Resource_xgyuq"]
+script = ExtResource("5_lki6m")
+length = 34.0
+distance = 258.0
+
+[sub_resource type="Resource" id="Resource_1y4ns"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("-30", "+30")
+distance = 304.0
+
+[sub_resource type="Resource" id="Resource_2lfi4"]
+script = ExtResource("7_1pmya")
+enemy = ExtResource("8_twk3y")
+x = -1.4
+count = 2
+distance = 330.0
+
+[sub_resource type="Resource" id="Resource_liyk8"]
+script = ExtResource("9_r0bdd")
+x = 1.9
+distance = 348.0
+
+[sub_resource type="Resource" id="Resource_abtn0"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("x2", "+35")
+distance = 368.0
+
+[sub_resource type="Resource" id="Resource_n317q"]
+script = ExtResource("7_1pmya")
+enemy = ExtResource("10_bll7f")
+distance = 396.0
+
+[sub_resource type="Resource" id="Resource_y5gaa"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("-35", "+32", "-20")
+distance = 420.0
+
+[sub_resource type="Resource" id="Resource_4n8ri"]
+script = ExtResource("11_n284a")
+kind = 3
+x = -1.6
+distance = 442.0
+
+[sub_resource type="Resource" id="Resource_owf1k"]
+script = ExtResource("11_n284a")
+kind = 3
+x = 1.6
+distance = 454.0
+
+[sub_resource type="Resource" id="Resource_37glc"]
+script = ExtResource("3_wtq14")
+lanes = PackedStringArray("+40", "x2")
+distance = 478.0
+
+[sub_resource type="Resource" id="Resource_hpg8b"]
+script = ExtResource("11_n284a")
+kind = 5
+width = 1.1
+reach = 1.6
+swing_speed = 1.8
+flyer_count = 3
+distance = 498.0
+
+[resource]
+script = ExtResource("12_sat7i")
+title = "Makaraksha"
+note = "The crocodile-eyed avenger"
+win_text = "Ram's arrow ends Makaraksha"
+button_color = Color(0.18431373, 0.41960785, 0.27450982, 1)
+theme = ExtResource("13_kimg2")
+length = 520.0
+speed = 12.8
+two_star_count = 90
+three_star_count = 185
+boss = ExtResource("1_27evu")
+items = Array[ExtResource("2_84mg0")]([SubResource("Resource_edrvx"), SubResource("Resource_g2jc1"), SubResource("Resource_ur2at"), SubResource("Resource_c23dt"), SubResource("Resource_u2kgx"), SubResource("Resource_37dmy"), SubResource("Resource_3hivc"), SubResource("Resource_d8vnw"), SubResource("Resource_1soe7"), SubResource("Resource_kok36"), SubResource("Resource_xgyuq"), SubResource("Resource_1y4ns"), SubResource("Resource_2lfi4"), SubResource("Resource_liyk8"), SubResource("Resource_abtn0"), SubResource("Resource_n317q"), SubResource("Resource_y5gaa"), SubResource("Resource_4n8ri"), SubResource("Resource_owf1k"), SubResource("Resource_37glc"), SubResource("Resource_hpg8b")])

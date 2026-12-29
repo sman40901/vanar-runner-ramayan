@@ -1,0 +1,158 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Resource" path="res://data/bosses/mahiravan.tres" id="1_65wpk"]
+[ext_resource type="Script" path="res://src/data/level_item.gd" id="2_5v5g7"]
+[ext_resource type="Script" path="res://src/data/items/gate_item.gd" id="3_4n4pv"]
+[ext_resource type="Script" path="res://src/data/items/trap_item.gd" id="4_q40ci"]
+[ext_resource type="Resource" path="res://data/enemies/naga_guard.tres" id="5_owlx5"]
+[ext_resource type="Script" path="res://src/data/items/enemy_item.gd" id="6_hfcvf"]
+[ext_resource type="Script" path="res://src/data/items/cage_item.gd" id="7_rdngs"]
+[ext_resource type="Resource" path="res://data/enemies/giant.tres" id="8_cu8jg"]
+[ext_resource type="Script" path="res://src/data/items/lotus_item.gd" id="9_5ntdx"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="10_jjicb"]
+[ext_resource type="Resource" path="res://data/themes/patala.tres" id="11_px5xx"]
+
+[sub_resource type="Resource" id="Resource_7xu7q"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+12", "-6")
+swaps_sides = true
+distance = 36.0
+
+[sub_resource type="Resource" id="Resource_iiwbv"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+8", "x2")
+distance = 58.0
+
+[sub_resource type="Resource" id="Resource_pumpd"]
+script = ExtResource("4_q40ci")
+kind = 2
+x = -1.8
+width = 3.0
+distance = 80.0
+
+[sub_resource type="Resource" id="Resource_ymfw4"]
+script = ExtResource("6_hfcvf")
+enemy = ExtResource("5_owlx5")
+x = 1.7
+count = 3
+distance = 102.0
+
+[sub_resource type="Resource" id="Resource_4xbbm"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("-10", "+20")
+distance = 124.0
+
+[sub_resource type="Resource" id="Resource_t08na"]
+script = ExtResource("4_q40ci")
+kind = 4
+x = -1.6
+distance = 146.0
+
+[sub_resource type="Resource" id="Resource_ln1c6"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("x2", "-20")
+swaps_sides = true
+distance = 180.0
+
+[sub_resource type="Resource" id="Resource_o2f65"]
+script = ExtResource("7_rdngs")
+x = 2.1
+count = 14
+distance = 200.0
+
+[sub_resource type="Resource" id="Resource_hdk04"]
+script = ExtResource("6_hfcvf")
+enemy = ExtResource("5_owlx5")
+count = 7
+distance = 226.0
+
+[sub_resource type="Resource" id="Resource_eghm4"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+25", "-25", "x2")
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_jm4mb"]
+script = ExtResource("4_q40ci")
+kind = 2
+x = 1.8
+width = 3.0
+distance = 272.0
+
+[sub_resource type="Resource" id="Resource_gm7to"]
+script = ExtResource("4_q40ci")
+kind = 2
+x = -1.8
+width = 3.0
+fire_offset = 0.5
+distance = 284.0
+
+[sub_resource type="Resource" id="Resource_hh80g"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+34", "-34")
+swaps_sides = true
+distance = 306.0
+
+[sub_resource type="Resource" id="Resource_4ifxf"]
+script = ExtResource("6_hfcvf")
+enemy = ExtResource("8_cu8jg")
+distance = 334.0
+
+[sub_resource type="Resource" id="Resource_cm7va"]
+script = ExtResource("9_5ntdx")
+x = -1.8
+distance = 352.0
+
+[sub_resource type="Resource" id="Resource_d0k3n"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("x2", "+40")
+distance = 372.0
+
+[sub_resource type="Resource" id="Resource_i8sq3"]
+script = ExtResource("6_hfcvf")
+enemy = ExtResource("5_owlx5")
+count = 20
+distance = 400.0
+
+[sub_resource type="Resource" id="Resource_35kj8"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+38", "-40", "+20")
+distance = 424.0
+
+[sub_resource type="Resource" id="Resource_ed0u7"]
+script = ExtResource("4_q40ci")
+kind = 1
+reach = 2.2
+swing_speed = 2.3
+distance = 446.0
+
+[sub_resource type="Resource" id="Resource_hjs6w"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("x2", "-35")
+swaps_sides = true
+distance = 468.0
+
+[sub_resource type="Resource" id="Resource_10uxq"]
+script = ExtResource("4_q40ci")
+kind = 2
+width = 3.0
+fire_offset = 0.3
+distance = 490.0
+
+[sub_resource type="Resource" id="Resource_w4se5"]
+script = ExtResource("3_4n4pv")
+lanes = PackedStringArray("+30", "-20")
+distance = 510.0
+
+[resource]
+script = ExtResource("10_jjicb")
+title = "Mahiravan of Patala"
+note = "Into the underworld"
+win_text = "Hanuman saves the princes"
+button_color = Color(0.54901963, 0.14117648, 0.08627451, 1)
+theme = ExtResource("11_px5xx")
+length = 530.0
+speed = 12.9
+two_star_count = 90
+three_star_count = 185
+boss = ExtResource("1_65wpk")
+items = Array[ExtResource("2_5v5g7")]([SubResource("Resource_7xu7q"), SubResource("Resource_iiwbv"), SubResource("Resource_pumpd"), SubResource("Resource_ymfw4"), SubResource("Resource_4xbbm"), SubResource("Resource_t08na"), SubResource("Resource_ln1c6"), SubResource("Resource_o2f65"), SubResource("Resource_hdk04"), SubResource("Resource_eghm4"), SubResource("Resource_jm4mb"), SubResource("Resource_gm7to"), SubResource("Resource_hh80g"), SubResource("Resource_4ifxf"), SubResource("Resource_cm7va"), SubResource("Resource_d0k3n"), SubResource("Resource_i8sq3"), SubResource("Resource_35kj8"), SubResource("Resource_ed0u7"), SubResource("Resource_hjs6w"), SubResource("Resource_10uxq"), SubResource("Resource_w4se5")])
